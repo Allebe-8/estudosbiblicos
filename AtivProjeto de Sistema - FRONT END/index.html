@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <link rel="stylesheet" href="styless.css">
+    <title>Estudo Bíblico — Pentateuco</title>
+</head>
+
+
+<body>
+    <header>
+
+        <div class="cabecalho">
+            <button id="menu-toggle" type="button" aria-controls="sidebar" aria-expanded="false"
+                aria-label="Abrir menu">
+
+                <i data-lucide="menu"></i>
+
+            </button>
+
+            <span aria-hidden="true">
+                <i data-lucide="book-open"></i>
+            </span>
+
+            <span>Estudo Bíblico</span>
+        </div>
+
+        <div>
+            <span>Desenvolvido por: [Nome do Desenvolvedor]</span>
+
+            <small>Pentateuco</small>
+        </div>
+
+    </header>
+
+    <nav id="sidebar" class="sidebar" aria-label="Navegação principal">
+
+        <p>Biblioteca digital</p>
+
+        <button type="button" data-view="home">
+            Início
+        </button>
+
+        <button type="button" data-view="books">
+            Livros, Capítulos e Versículos
+        </button>
+
+        <button type="button" data-view="search">
+            Pesquisa por Versículos
+        </button>
+
+        <button type="button" data-view="themes">
+            Temas Bíblicos
+        </button>
+
+        <button type="button" data-view="people">
+            Personagens Bíblicos
+        </button>
+
+        <button type="button" data-view="favorites">
+            Favoritos
+        </button>
+
+        <button type="button" data-view="notes">
+            Anotações
+        </button>
+
+        <button type="button" data-view="history">
+            Histórico de Acessos
+        </button>
+
+        <p>
+            Interface acadêmica demonstrativa.
+            Textos bíblicos aguardam uma fonte definida.
+        </p>
+
+    </nav>
+    <main>
+        <section class="Inicio">
+            <div class="SMTexto"> Um espaço para descobrir</div>
+            <h1>Bem-vindo ao seu Espaço de Estudo Bíblico</h1>
+            <p>Explore, pesquise e organize seus estudos sobre o Pentateuco.</p>
+            <form id="home-search-form" role="search">
+                <label for="home-search">
+                    Pesquisar livros ou referências </label>
+
+                <input id="home-search" type="search"
+                    placeholder="Pesquise palavras, versículos ou referências bíblicas">
+
+                <button type="submit">Pesquisar</button>
+
+            </form>
+            <div class="section-head">
+                <h2 class="canva-text" data-template-id="explore-heading">Explore o Pentateuco</h2>
+                <span class="canva-tag pill" data-template-id="book-count">05 livros </span>
+            </div>
+
+            <div id="home-books">
+
+                <article data-book="Gênesis">
+                    <h3>Gênesis</h3>
+                    <p>A criação e os patriarcas.</p>
+                    <button data-open-book="Gênesis" type="button">
+                        Explorar livro
+                    </button>
+                </article>
+
+                <article data-book="Êxodo">
+                    <h3>Êxodo</h3>
+                    <p>A libertação e a jornada do povo de Israel.</p>
+                    <button data-open-book="Êxodo" type="button">
+                        Explorar livro
+                    </button>
+                </article>
+
+                <article data-book="Levítico">
+                    <h3>Levítico</h3>
+                    <p>Leis, adoração e santidade.</p>
+                    <button data-open-book="Levítico" type="button">
+                        Explorar livro
+                    </button>
+                </article>
+
+                <article data-book="Números">
+                    <h3>Números</h3>
+                    <p>A caminhada pelo deserto.</p>
+                    <button data-open-book="Números" type="button">
+                        Explorar livro
+                    </button>
+                </article>
+
+                <article data-book="Deuteronômio">
+                    <h3>Deuteronômio</h3>
+                    <p>A renovação da aliança e os ensinamentos de Moisés.</p>
+                    <button data-open-book="Deuteronômio" type="button">
+                        Explorar livro
+                    </button>
+                </article>
+
+            </div>
+            <!-- Mensagem de pesquisa sem resultados -->
+            <p id="home-no-results" role="status">
+                Nenhum livro corresponde à busca.
+                Pesquise referências na página de pesquisa.
+            </p>
+
+            <!-- Área inferior da página -->
+            <div>
+
+                <!-- Coluna de acesso rápido e estudos -->
+                <div>
+
+                    <div>
+                        <h2>Acesso rápido</h2>
+                    </div>
+
+                    <div>
+
+                        <button data-view="search" type="button">
+                            Pesquisa Bíblica
+                        </button>
+
+                        <button data-view="favorites" type="button">
+                            Favoritos
+                        </button>
+
+                        <button data-view="notes" type="button">
+                            Anotações
+                        </button>
+
+                        <button data-view="history" type="button">
+                            Histórico de Acessos
+                        </button>
+
+                    </div>
+
+                    <div>
+                        <h2>Continue seus estudos</h2>
+                    </div>
+
+                    <div id="continue-content">
+                        Dados ilustrativos: Gênesis, capítulo 1.
+                        Seus acessos nesta sessão aparecerão aqui.
+                    </div>
+
+                </div>
+
+                <!-- Coluna de versículo em destaque -->
+                <div>
+
+                    <div>
+                        <h2>Versículo em destaque</h2>
+                    </div>
+
+                    <div>
+
+                        <span>Espaço reservado</span>
+
+                        <p>
+                            Insira aqui um versículo de fonte definida.
+                        </p>
+
+                        <div>
+                            <span>Referência: adicionar fonte</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="LCV">
+
+            <!-- Cabeçalho -->
+            <div>
+
+                <div>
+                    Biblioteca / Navegação
+                </div>
+
+                <h1 id="books-title">
+                    Livros, Capítulos e Versículos
+                </h1>
+
+                <p>
+                    Selecione um livro e um capítulo para visualizar a estrutura.
+                    Os textos dependem de uma fonte definida.
+                </p>
+
+            </div>
+
+            <!-- Seleção do livro -->
+            <label for="book-select">
+                Selecione um livro
+            </label>
+
+            <select id="book-select" aria-label="Livro">
+
+                <option value="">Escolha um livro</option>
+                <option value="Gênesis">Gênesis</option>
+                <option value="Êxodo">Êxodo</option>
+                <option value="Levítico">Levítico</option>
+                <option value="Números">Números</option>
+                <option value="Deuteronômio">Deuteronômio</option>
+
+            </select>
+
+            <!-- Área de capítulos -->
+            <div id="chapters-area">
+
+                <div>
+                    <h2>Capítulos</h2>
+                    <span>Navegação demonstrativa</span>
+                </div>
+
+                <div id="chapter-grid"></div>
+
+                <p>
+                    Prévia dos primeiros 12 capítulos.
+                    A lista completa dependerá dos dados cadastrados.
+                </p>
+
+            </div>
+
+            <!-- Área de versículos -->
+            <div id="verses-area">
+
+                <div>
+                    <h2>Versículos</h2>
+                </div>
+
+                <div id="verse-grid"></div>
+
+                <div id="verse-detail" role="status"></div>
+
+            </div>
+
+            <!-- Mensagem inicial -->
+            <div id="books-empty">
+                Escolha um livro para começar.
+                Dados do banco de dados aparecerão aqui.
+            </div>
+
+        </section>
+
+
+        --Lembrar de fazer da parte de "Pesquisar por versiculo"
+        <section class="PV">
+
+
+        </section>
+    </main>
+
+</body>

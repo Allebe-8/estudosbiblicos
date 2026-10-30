@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+      <meta charset="utf-8" />
+      <meta content="width=device-width, initial-scale=1" name="viewport" />
+      <title>Estudo Bíblico — Pentateuco</title>
+      <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&amp;display=swap"
+            rel="stylesheet" />
+
+
+
+
+
+
+</head>
+
+<body class="app-shell" data-template-id="__page-root">
+      <header class="canva-header topbar" data-template-id="site-header">
+            <div class="brand"><button aria-controls="sidebar" aria-expanded="false" aria-label="Abrir menu"
+                        class="mobile-toggle" id="menu-toggle" type="button"><i data-lucide="menu"></i></button> <span
+                        aria-hidden="true" class="brand-mark"><i data-lucide="book-open"></i></span> <span
+                        class="canva-text brand-name" data-template-id="brand-name">Estudo Bíblico</span>
+            </div>
+            <div class="top-meta"><span class="canva-text" data-template-id="developer-credit">Desenvolvido por: [Nome
+                        do Desenvolvedor]</span> <small class="canva-text"
+                        data-template-id="header-subject">Pentateuco</small>
+            </div>
+      </header>
+      <div class="layout">
+            <nav aria-label="Navegação principal" class="canva-sidebar sidebar" data-template-id="sidebar" id="sidebar">
+                  <p class="canva-text side-caption" data-template-id="nav-caption">Biblioteca digital</p><button
+                        class="canva-button nav-item active" data-template-id="nav-home" data-view="home"
+                        type="button"><i data-lucide="house"></i><span>Início</span></button> <button
+                        class="canva-button nav-item" data-template-id="nav-books" data-view="books" type="button"><i
+                              data-lucide="book-open"></i><span>Livros, Capítulos e Versículos</span></button> <button
+                        class="canva-button nav-item" data-template-id="nav-search" data-view="search" type="button"><i
+                              data-lucide="search"></i><span>Pesquisa por Versículos</span></button> <button
+                        class="canva-button nav-item" data-template-id="nav-themes" data-view="themes" type="button"><i
+                              data-lucide="tags"></i><span>Temas Bíblicos</span></button> <button
+                        class="canva-button nav-item" data-template-id="nav-people" data-view="people" type="button"><i
+                              data-lucide="users"></i><span>Personagens Bíblicos</span></button> <button
+                        class="canva-button nav-item" data-template-id="nav-favorites" data-view="favorites"
+                        type="button"><i data-lucide="heart"></i><span>Favoritos</span></button> <button
+                        class="canva-button nav-item" data-template-id="nav-notes" data-view="notes" type="button"><i
+                              data-lucide="notebook-pen"></i><span>Anotações</span></button> <button
+                        class="canva-button nav-item" data-template-id="nav-history" data-view="history"
+                        type="button"><i data-lucide="history"></i><span>Histórico de Acessos</span></button>
+                  <p class="canva-text side-note" data-template-id="side-disclaimer">Interface acadêmica demonstrativa.
+                        Textos bíblicos aguardam uma fonte definida.</p>
+            </nav>
+            <main class="workspace" id="main-content">
+                  <section aria-labelledby="home-title" class="view active" id="view-home">
+                        <div class="eyebrow" data-template-id="home-kicker">Um espaço para descobrir</div>
+                        <h1 class="canva-text" data-template-id="home-title" id="home-title">Bem-vindo ao seu Espaço de
+                              Estudo Bíblico</h1>
+                        <p class="canva-text lede" data-template-id="home-subtitle">Explore, pesquise e organize seus
+                              estudos sobre o Pentateuco.</p>
+                        <form class="search-box mt-7" id="home-search-form" role="search"><i aria-hidden="true"
+                                    data-lucide="search"></i> <label class="sr-only" for="home-search">Pesquisar livros
+                                    ou referências</label> <input class="canva-input"
+                                    data-template-id="home-search-input" id="home-search"
+                                    placeholder="Pesquise palavras, versículos ou referências bíblicas" type="search" />
+                              <button class="canva-button primary" data-template-id="home-search-button"
+                                    type="submit">Pesquisar</button>
+                        </form>
+                        <div class="section-head">
+                              <h2 class="canva-text" data-template-id="explore-heading">Explore o Pentateuco</h2><span
+                                    class="canva-tag pill" data-template-id="book-count">05 livros</span>
+                        </div>
+                        <div class="book-grid" id="home-books">
+                              <article class="canva-card card book-card" data-book="Gênesis"
+                                    data-template-id="book-card-genesis">
+                                    <span class="book-icon"><i data-lucide="book-open"></i></span>
+                                    <h3 class="canva-text" data-template-id="book-name-genesis">Gênesis</h3>
+                                    <p class="canva-text" data-template-id="book-desc-genesis">A criação e os
+                                          patriarcas.</p><button class="canva-button text-action"
+                                          data-open-book="Gênesis" data-template-id="explore-genesis"
+                                          type="button">Explorar livro <i data-lucide="arrow-up-right"></i></button>
+                              </article>
+                              <article class="canva-card card book-card" data-book="Êxodo"
+                                    data-template-id="book-card-exodus">
+                                    <span class="book-icon"><i data-lucide="book-open"></i></span>
+                                    <h3 class="canva-text" data-template-id="book-name-exodus">Êxodo</h3>
+                                    <p class="canva-text" data-template-id="book-desc-exodus">A libertação e a jornada
+                                          do povo de Israel.</p><button class="canva-button text-action"
+                                          data-open-book="Êxodo" data-template-id="explore-exodus"
+                                          type="button">Explorar livro <i data-lucide="arrow-up-right"></i></button>
+                              </article>
+                              <article class="canva-card card book-card" data-book="Levítico"
+                                    data-template-id="book-card-leviticus">
+                                    <span class="book-icon"><i data-lucide="book-open"></i></span>
+                                    <h3 class="canva-text" data-template-id="book-name-leviticus">Levítico</h3>
+                                    <p class="canva-text" data-template-id="book-desc-leviticus">Leis, adoração e
+                                          santidade.</p><button class="canva-button text-action"
+                                          data-open-book="Levítico" data-template-id="explore-leviticus"
+                                          type="button">Explorar livro <i data-lucide="arrow-up-right"></i></button>
+                              </article>
+                              <article class="canva-card card book-card" data-book="Números"
+                                    data-template-id="book-card-numbers">
+                                    <span class="book-icon"><i data-lucide="book-open"></i></span>
+                                    <h3 class="canva-text" data-template-id="book-name-numbers">Números</h3>
+                                    <p class="canva-text" data-template-id="book-desc-numbers">A caminhada pelo deserto.
+                                    </p><button class="canva-button text-action" data-open-book="Números"
+                                          data-template-id="explore-numbers" type="button">Explorar livro <i
+                                                data-lucide="arrow-up-right"></i></button>
+                              </article>
+                              <article class="canva-card card book-card" data-book="Deuteronômio"
+                                    data-template-id="book-card-deuteronomy">
+                                    <span class="book-icon"><i data-lucide="book-open"></i></span>
+                                    <h3 class="canva-text" data-template-id="book-name-deuteronomy">Deuteronômio</h3>
+                                    <p class="canva-text" data-template-id="book-desc-deuteronomy">A renovação da
+                                          aliança e os ensinamentos de Moisés.</p><button
+                                          class="canva-button text-action" data-open-book="Deuteronômio"
+                                          data-template-id="explore-deuteronomy" type="button">Explorar livro <i
+                                                data-lucide="arrow-up-right"></i></button>
+                              </article>
+                        </div>
+                        <p class="empty mt-4 hidden" id="home-no-results" role="status">Nenhum livro corresponde à
+                              busca. Pesquise referências na página de pesquisa.</p>
+                        <div class="bottom-grid">
+                              <div>
+                                    <div class="section-head">
+                                          <h2 class="canva-text" data-template-id="quick-heading">Acesso rápido</h2>
+                                    </div>
+                                    <div class="quick-grid"><button class="canva-button card quick"
+                                                data-template-id="quick-search" data-view="search" type="button"><i
+                                                      data-lucide="search"></i><span>Pesquisa Bíblica</span></button>
+                                          <button class="canva-button card quick" data-template-id="quick-favorites"
+                                                data-view="favorites" type="button"><i
+                                                      data-lucide="heart"></i><span>Favoritos</span></button> <button
+                                                class="canva-button card quick" data-template-id="quick-notes"
+                                                data-view="notes" type="button"><i
+                                                      data-lucide="notebook-pen"></i><span>Anotações</span></button>
+                                          <button class="canva-button card quick" data-template-id="quick-history"
+                                                data-view="history" type="button"><i
+                                                      data-lucide="history"></i><span>Histórico de
+                                                      Acessos</span></button>
+                                    </div>
+                                    <div class="section-head">
+                                          <h2 class="canva-text" data-template-id="continue-heading">Continue seus
+                                                estudos</h2>
+                                    </div>
+                                    <div class="card recent muted" id="continue-content">
+                                          Dados ilustrativos: Gênesis, capítulo 1. Seus acessos nesta sessão aparecerão
+                                          aqui.
+                                    </div>
+                              </div>
+                              <div>
+                                    <div class="section-head">
+                                          <h2 class="canva-text" data-template-id="featured-heading">Versículo em
+                                                destaque</h2>
+                                    </div>
+                                    <div class="canva-card card verse-feature" data-template-id="featured-card"><span
+                                                class="canva-tag pill" data-template-id="featured-label">Espaço
+                                                reservado</span>
+                                          <p class="canva-text" data-template-id="featured-placeholder">Insira aqui um
+                                                versículo de fonte definida</p>
+                                          <div class="flex items-center justify-between gap-3"><span
+                                                      class="canva-text muted"
+                                                      data-template-id="featured-reference">Referência: adicionar
+                                                      fonte</span> <span
+                                                      aria-label="Favorito indisponível até adicionar uma fonte"
+                                                      title="Aguardando texto de fonte definida"><i
+                                                            data-lucide="heart"></i></span>
+                                          </div>
+                                    </div>
+                              </div>
+                        </div>
+                  </section>
+                  <section aria-labelledby="books-title" class="view" id="view-books">
+                        <div class="view-heading">
+                              <div class="eyebrow">
+                                    Biblioteca / Navegação
+                              </div>
+                              <h1 class="canva-text" data-template-id="books-title" id="books-title">Livros, Capítulos e
+                                    Versículos</h1>
+                              <p class="canva-text lede" data-template-id="books-intro">Selecione um livro e um capítulo
+                                    para visualizar a estrutura demonstrativa. Textos dependem de uma fonte definida.
+                              </p>
+                        </div><label class="canva-text block font-bold mb-2" data-template-id="book-select-label"
+                              for="book-select">Selecione um livro</label> <select aria-label="Livro"
+                              class="field w-full max-w-sm p-3 rounded-lg border bg-[#FFFCF6] border-[#B49A67]"
+                              id="book-select">
+                              <option value="">Escolha um livro</option>
+                              <option>Gênesis</option>
+                              <option>Êxodo</option>
+                              <option>Levítico</option>
+                              <option>Números</option>
+                              <option>Deuteronômio</option>
+                        </select>
+                        <div class="hidden" id="chapters-area">
+                              <div class="section-head">
+                                    <h2 class="canva-text" data-template-id="chapters-heading">Capítulos</h2><span
+                                          class="muted">Navegação demonstrativa</span>
+                              </div>
+                              <div class="selection-grid" id="chapter-grid"></div>
+                              <p class="muted mt-3">Prévia dos primeiros 12 capítulos. A lista completa dependerá dos
+                                    dados cadastrados.</p>
+                        </div>
+                        <div class="hidden" id="verses-area">
+                              <div class="section-head">
+                                    <h2 class="canva-text" data-template-id="verses-heading">Versículos</h2>
+                              </div>
+                              <div class="selection-grid" id="verse-grid"></div>
+                              <div class="card detail-card" id="verse-detail" role="status"></div>
+                        </div>
+                        <div class="empty mt-6" id="books-empty">
+                              Escolha um livro para começar. Dados do banco de dados aparecerão aqui.
+                        </div>
+                  </section>
+                  <section aria-labelledby="search-title" class="view" id="view-search">
+                        <div class="view-heading">
+                              <div class="eyebrow">
+                                    Encontre uma referência
+                              </div>
+                              <h1 class="canva-text" data-template-id="search-title" id="search-title">Pesquisa por
+                                    Versículos</h1>
+                              <p class="canva-text lede" data-template-id="search-intro">Explore posições
+                                    demonstrativas. Não há textos bíblicos disponíveis nesta etapa.</p>
+                        </div>
+                        <form id="search-form" role="search">
+                              <div class="toolbar">
+                                    <div class="field">
+                                          <label class="canva-text" data-template-id="query-label"
+                                                for="search-query">Palavra ou referência</label><input
+                                                class="canva-input" data-template-id="search-query-input"
+                                                id="search-query" placeholder="Ex.: Gênesis 1" type="search" />
+                                    </div>
+                                    <div class="field">
+                                          <label class="canva-text" data-template-id="filter-book-label"
+                                                for="filter-book">Livro</label><select id="filter-book">
+                                                <option value="">Todos os livros</option>
+                                                <option>Gênesis</option>
+                                                <option>Êxodo</option>
+                                                <option>Levítico</option>
+                                                <option>Números</option>
+                                                <option>Deuteronômio</option>
+                                          </select>
+                                    </div>
+                                    <div class="field">
+                                          <label class="canva-text" data-template-id="filter-chapter-label"
+                                                for="filter-chapter">Capítulo</label><select id="filter-chapter">
+                                                <option value="">Todos</option>
+                                                <option value="1">1</option>
+                                                <option value="2">2</option>
+                                                <option value="3">3</option>
+                                                <option value="4">4</option>
+                                                <option value="5">5</option>
+                                          </select>
+                                    </div><button class="canva-button primary" data-template-id="search-submit"
+                                          type="submit">Pesquisar</button>
+                              </div>
+                        </form>
+                        <p class="muted" id="search-summary" role="status">Resultados estruturais ilustrativos — nenhum
+                              texto bíblico foi carregado.</p>
+                        <div class="mt-4" id="search-results"></div>
+                  </section>
+                  <section aria-labelledby="themes-title" class="view" id="view-themes">
+                        <div class="view-heading">
+                              <div class="eyebrow">
+                                    Índice temático
+                              </div>
+                              <h1 class="canva-text" data-template-id="themes-title" id="themes-title">Temas Bíblicos
+                              </h1>
+                              <p class="canva-text lede" data-template-id="themes-intro">Categorias preparadas para
+                                    receber referências verificadas.</p>
+                        </div>
+                        <div class="list-grid">
+                              <article class="card topic-card">
+                                    <i data-lucide="sparkles"></i>
+                                    <h3 class="canva-text" data-template-id="theme-faith">Fé</h3>
+                                    <p class="muted">Referências: aguardando fonte definida</p>
+                              </article>
+                              <article class="card topic-card">
+                                    <i data-lucide="heart"></i>
+                                    <h3 class="canva-text" data-template-id="theme-love">Amor</h3>
+                                    <p class="muted">Referências: aguardando fonte definida</p>
+                              </article>
+                              <article class="card topic-card">
+                                    <i data-lucide="sun"></i>
+                                    <h3 class="canva-text" data-template-id="theme-gratitude">Gratidão</h3>
+                                    <p class="muted">Referências: aguardando fonte definida</p>
+                              </article>
+                              <article class="card topic-card">
+                                    <i data-lucide="sunrise"></i>
+                                    <h3 class="canva-text" data-template-id="theme-hope">Esperança</h3>
+                                    <p class="muted">Referências: aguardando fonte definida</p>
+                              </article>
+                              <article class="card topic-card">
+                                    <i data-lucide="hand-heart"></i>
+                                    <h3 class="canva-text" data-template-id="theme-forgiveness">Perdão</h3>
+                                    <p class="muted">Referências: aguardando fonte definida</p>
+                              </article>
+                              <article class="card topic-card">
+                                    <i data-lucide="compass"></i>
+                                    <h3 class="canva-text" data-template-id="theme-obedience">Obediência</h3>
+                                    <p class="muted">Referências: aguardando fonte definida</p>
+                              </article>
+                              <article class="card topic-card">
+                                    <i data-lucide="mountain"></i>
+                                    <h3 class="canva-text" data-template-id="theme-overcoming">Superação</h3>
+                                    <p class="muted">Referências: aguardando fonte definida</p>
+                              </article>
+                        </div>
+                  </section>
+                  <section aria-labelledby="people-title" class="view" id="view-people">
+                        <div class="view-heading">
+                              <div class="eyebrow">
+                                    Índice de personagens
+                              </div>
+                              <h1 class="canva-text" data-template-id="people-title" id="people-title">Personagens
+                                    Bíblicos</h1>
+                              <p class="canva-text lede" data-template-id="people-intro">Perfis preparados para receber
+                                    descrições e referências de uma fonte definida.</p>
+                        </div>
+                        <div class="list-grid">
+                              <article class="card topic-card">
+                                    <i data-lucide="user-round"></i>
+                                    <h3 class="canva-text" data-template-id="person-abraham">Abraão</h3>
+                                    <p class="muted">Descrição e referências: adicionar fonte.</p>
+                              </article>
+                              <article class="card topic-card">
+                                    <i data-lucide="user-round"></i>
+                                    <h3 class="canva-text" data-template-id="person-isaac">Isaac</h3>
+                                    <p class="muted">Descrição e referências: adicionar fonte.</p>
+                              </article>
+                              <article class="card topic-card">
+                                    <i data-lucide="user-round"></i>
+                                    <h3 class="canva-text" data-template-id="person-jacob">Jacó</h3>
+                                    <p class="muted">Descrição e referências: adicionar fonte.</p>
+                              </article>
+                              <article class="card topic-card">
+                                    <i data-lucide="user-round"></i>
+                                    <h3 class="canva-text" data-template-id="person-joseph">José</h3>
+                                    <p class="muted">Descrição e referências: adicionar fonte.</p>
+                              </article>
+                              <article class="card topic-card">
+                                    <i data-lucide="user-round"></i>
+                                    <h3 class="canva-text" data-template-id="person-moses">Moisés</h3>
+                                    <p class="muted">Descrição e referências: adicionar fonte.</p>
+                              </article>
+                        </div>
+                  </section>
+                  <section aria-labelledby="favorites-title" class="view" id="view-favorites">
+                        <div class="view-heading">
+                              <div class="eyebrow">
+                                    Sua coleção nesta sessão
+                              </div>
+                              <h1 class="canva-text" data-template-id="favorites-title" id="favorites-title">Favoritos
+                              </h1>
+                              <p class="canva-text lede" data-template-id="favorites-intro">Marque posições de
+                                    versículos para encontrá-las novamente enquanto esta página estiver aberta.</p>
+                        </div>
+                        <div aria-live="polite" id="favorite-list"></div>
+                  </section>
+                  <section aria-labelledby="notes-title" class="view" id="view-notes">
+                        <div class="view-heading">
+                              <div class="eyebrow">
+                                    Caderno de estudo
+                              </div>
+                              <h1 class="canva-text" data-template-id="notes-title" id="notes-title">Anotações</h1>
+                              <p class="canva-text lede" data-template-id="notes-intro">Crie e edite anotações nesta
+                                    sessão. Elas não são guardadas ao fechar ou atualizar a página.</p>
+                        </div>
+                        <form class="canva-card card form-card" data-template-id="note-form-card" id="note-form">
+                              <div class="form-grid">
+                                    <div class="field">
+                                          <label class="canva-text" data-template-id="note-title-label"
+                                                for="note-title">Título</label><input id="note-title" maxlength="100"
+                                                placeholder="Título da anotação" required="" />
+                                    </div>
+                                    <div class="field">
+                                          <label class="canva-text" data-template-id="note-ref-label"
+                                                for="note-reference">Referência bíblica</label><input
+                                                id="note-reference" maxlength="100"
+                                                placeholder="Ex.: Gênesis 1:1 — referência de estudo" />
+                                    </div>
+                              </div>
+                              <div class="field mt-4">
+                                    <label class="canva-text" data-template-id="note-content-label"
+                                          for="note-content">Conteúdo</label><textarea id="note-content"
+                                          maxlength="3000" placeholder="Escreva suas observações aqui"
+                                          required=""></textarea>
+                              </div>
+                              <div class="flex flex-wrap gap-3 mt-5">
+                                    <button class="canva-button primary" data-template-id="note-save-button"
+                                          id="note-save" type="submit">Salvar anotação</button><button
+                                          class="canva-button secondary hidden" data-template-id="note-cancel-button"
+                                          id="note-cancel" type="button">Cancelar edição</button>
+                              </div>
+                              <p class="status" id="note-status" role="status"></p>
+                        </form>
+                        <div class="section-head">
+                              <h2 class="canva-text" data-template-id="my-notes-heading">Minhas anotações</h2>
+                        </div>
+                        <div aria-live="polite" class="stack" id="notes-list"></div>
+                  </section>
+                  <section aria-labelledby="history-title" class="view" id="view-history">
+                        <div class="view-heading">
+                              <div class="eyebrow">
+                                    Percurso de leitura
+                              </div>
+                              <h1 class="canva-text" data-template-id="history-title" id="history-title">Histórico de
+                                    Acessos</h1>
+                              <p class="canva-text lede" data-template-id="history-intro">Consulte as posições visitadas
+                                    nesta sessão. Datas e horários reais são registrados apenas enquanto a página
+                                    estiver aberta.</p>
+                        </div>
+                        <div class="toolbar">
+                              <div class="field max-w-xs">
+                                    <label class="canva-text" data-template-id="history-filter-label"
+                                          for="history-filter">Filtrar por livro</label><select id="history-filter">
+                                          <option value="">Todos os livros</option>
+                                          <option>Gênesis</option>
+                                          <option>Êxodo</option>
+                                          <option>Levítico</option>
+                                          <option>Números</option>
+                                          <option>Deuteronômio</option>
+                                    </select>
+                              </div>
+                        </div>
+                        <div aria-live="polite" class="stack" id="history-list"></div>
+                  </section>
+            </main>
+      </div>
+
+</body>
+
+</html>

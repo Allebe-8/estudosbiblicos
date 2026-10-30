@@ -1,0 +1,11 @@
+from datetime import datetime
+import Versiculo
+
+class Favoritos:
+    def __init__(self, id: int, criadoEm: datetime, versiculo: Versiculo):
+        self.id = id
+        self.criadoEm = criadoEm
+        self.versiculo = versiculo
+
+    def __str__(self):
+        return f"{self.versiculo} - {self.criadoEm}"
