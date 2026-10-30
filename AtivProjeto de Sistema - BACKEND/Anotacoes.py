@@ -10,3 +10,5 @@ class Anotacoes:
 
     def __str__(self):
         return f"{self.Versiculo} - {self.CriadoEm}"
+
+    
