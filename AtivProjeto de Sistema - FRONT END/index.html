@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
@@ -78,9 +78,8 @@
 
     </nav>
     <main>
-        <section class="Inicio">
-            <div class="SMTexto"> Um espaço para descobrir</div>
-            <h1>Bem-vindo ao seu Espaço de Estudo Bíblico</h1>
+        <section id="view-home" class="Inicio" aria-labelledby="home-title">
+            <h1 id="home-title"> Bem-vindo ao seu Espaço de Estudo Bíblico </h1>
             <p>Explore, pesquise e organize seus estudos sobre o Pentateuco.</p>
             <form id="home-search-form" role="search">
                 <label for="home-search">
@@ -214,7 +213,8 @@
 
         </section>
 
-        <section class="LCV">
+        <section id="view-books" class="LCV" aria-labelledby="books-title">
+
 
             <!-- Cabeçalho -->
             <div>
@@ -223,9 +223,7 @@
                     Biblioteca / Navegação
                 </div>
 
-                <h1 id="books-title">
-                    Livros, Capítulos e Versículos
-                </h1>
+                <h1 id="books-title"> Livros, Capítulos e Versículos </h1>
 
                 <p>
                     Selecione um livro e um capítulo para visualizar a estrutura.
@@ -289,11 +287,378 @@
         </section>
 
 
-        --Lembrar de fazer da parte de "Pesquisar por versiculo"
-        <section class="PV">
+        <section id="view-search" class="PV" aria-labelledby="search-title">
 
+            <!-- Cabeçalho -->
+            <div>
+
+                <div>
+                    Encontre uma referência
+                </div>
+
+                <h1 id="search-title">
+                    Pesquisa por Versículos
+                </h1>
+
+                <p>
+                    Explore posições demonstrativas.
+                    Não há textos bíblicos disponíveis nesta etapa.
+                </p>
+
+            </div>
+
+            <!-- Formulário de pesquisa -->
+            <form id="search-form" role="search">
+
+                <!-- Pesquisa por palavra ou referência -->
+                <div>
+
+                    <label for="search-query">
+                        Palavra ou referência
+                    </label>
+
+                    <input id="search-query" type="search" placeholder="Ex.: Gênesis 1">
+
+                </div>
+
+                <!-- Filtro por livro -->
+                <div>
+
+                    <label for="filter-book">
+                        Livro
+                    </label>
+
+                    <select id="filter-book">
+
+                        <option value="">Todos os livros</option>
+                        <option value="Gênesis">Gênesis</option>
+                        <option value="Êxodo">Êxodo</option>
+                        <option value="Levítico">Levítico</option>
+                        <option value="Números">Números</option>
+                        <option value="Deuteronômio">Deuteronômio</option>
+
+                    </select>
+
+                </div>
+
+                <!-- Filtro por capítulo -->
+                <div>
+
+                    <label for="filter-chapter">
+                        Capítulo
+                    </label>
+
+                    <select id="filter-chapter">
+
+                        <option value="">Todos</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+
+                    </select>
+
+                </div>
+
+                <button type="submit">
+                    Pesquisar
+                </button>
+
+            </form>
+
+            <!-- Resumo da pesquisa -->
+            <p id="search-summary" role="status">
+                Resultados estruturais ilustrativos.
+                Nenhum texto bíblico foi carregado.
+            </p>
+
+            <!-- Resultados -->
+            <div id="search-results"></div>
 
         </section>
+
+
+        <!-- Página de Temas Bíblicos -->
+        <section id="view-themes" class="TB" aria-labelledby="themes-title">
+
+            <!-- Cabeçalho -->
+            <div>
+
+                <div>
+                    Índice temático
+                </div>
+
+                <h1 id="themes-title">
+                    Temas Bíblicos
+                </h1>
+
+                <p>
+                    Categorias preparadas para receber referências verificadas.
+                </p>
+
+            </div>
+
+            <!-- Lista de temas -->
+            <div>
+
+                <article>
+                    <h3>Fé</h3>
+                    <p>Referências: aguardando fonte definida.</p>
+                </article>
+
+                <article>
+                    <h3>Amor</h3>
+                    <p>Referências: aguardando fonte definida.</p>
+                </article>
+
+                <article>
+                    <h3>Gratidão</h3>
+                    <p>Referências: aguardando fonte definida.</p>
+                </article>
+
+                <article>
+                    <h3>Esperança</h3>
+                    <p>Referências: aguardando fonte definida.</p>
+                </article>
+
+                <article>
+                    <h3>Perdão</h3>
+                    <p>Referências: aguardando fonte definida.</p>
+                </article>
+
+                <article>
+                    <h3>Obediência</h3>
+                    <p>Referências: aguardando fonte definida.</p>
+                </article>
+
+                <article>
+                    <h3>Superação</h3>
+                    <p>Referências: aguardando fonte definida.</p>
+                </article>
+
+            </div>
+
+        </section>
+
+        <section id="view-people" class="PB" aria-labelledby="people-title">
+
+            <!-- Cabeçalho -->
+            <div>
+
+                <div>
+                    Índice de personagens
+                </div>
+
+                <h1 id="people-title">
+                    Personagens Bíblicos
+                </h1>
+
+                <p>
+                    Perfis preparados para receber descrições e referências de uma fonte definida.
+                </p>
+
+            </div>
+
+            <!-- Lista de personagens -->
+            <div>
+
+                <article>
+                    <h3>Abraão</h3>
+                    <p>Descrição e referências: adicionar fonte.</p>
+                </article>
+
+                <article>
+                    <h3>Isaac</h3>
+                    <p>Descrição e referências: adicionar fonte.</p>
+                </article>
+
+                <article>
+                    <h3>Jacó</h3>
+                    <p>Descrição e referências: adicionar fonte.</p>
+                </article>
+
+                <article>
+                    <h3>José</h3>
+                    <p>Descrição e referências: adicionar fonte.</p>
+                </article>
+
+                <article>
+                    <h3>Moisés</h3>
+                    <p>Descrição e referências: adicionar fonte.</p>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- Página de Favoritos -->
+        <section id="view-favorites" class="Favoritos" aria-labelledby="favorites-title">
+
+            <!-- Cabeçalho -->
+            <div>
+
+                <div>
+                    Sua coleção nesta sessão
+                </div>
+
+                <h1 id="favorites-title">
+                    Favoritos
+                </h1>
+
+                <p>
+                    Marque posições de versículos para encontrá-las novamente
+                    enquanto esta página estiver aberta.
+                </p>
+
+            </div>
+
+            <!-- Lista de favoritos -->
+            <div id="favorite-list" aria-live="polite"></div>
+
+        </section>
+
+
+        <!-- Página de Anotações -->
+        <section id="view-notes" class="Anotacoes" aria-labelledby="notes-title">
+
+
+            <!-- Cabeçalho -->
+            <div>
+
+                <div>
+                    Caderno de estudo
+                </div>
+
+                <h1 id="notes-title">
+                    Anotações
+                </h1>
+
+                <p>
+                    Crie e edite anotações nesta sessão.
+                    Elas não são guardadas ao fechar ou atualizar a página.
+                </p>
+
+            </div>
+
+            <!-- Formulário de anotações -->
+            <form id="note-form">
+
+                <div>
+
+                    <div>
+                        <label for="note-title">
+                            Título
+                        </label>
+
+                        <input id="note-title" type="text" maxlength="100" placeholder="Título da anotação" required>
+                    </div>
+
+                    <div>
+                        <label for="note-reference">
+                            Referência bíblica
+                        </label>
+
+                        <input id="note-reference" type="text" maxlength="100"
+                            placeholder="Ex.: Gênesis 1:1 — referência de estudo">
+                    </div>
+
+                </div>
+
+                <div>
+
+                    <label for="note-content">
+                        Conteúdo
+                    </label>
+
+                    <textarea id="note-content" maxlength="3000" placeholder="Escreva suas observações aqui"
+                        required></textarea>
+
+                </div>
+
+                <div>
+
+                    <button id="note-save" type="submit">
+                        Salvar anotação
+                    </button>
+
+                    <button id="note-cancel" type="button">
+                        Cancelar edição
+                    </button>
+
+                </div>
+
+                <p id="note-status" role="status"></p>
+
+            </form>
+
+            <!-- Lista de anotações -->
+            <div>
+
+                <h2>
+                    Minhas anotações
+                </h2>
+
+            </div>
+
+            <div id="notes-list" aria-live="polite"></div>
+
+        </section>
+
+
+        <!-- Página de Histórico de Acessos -->
+        <section id="view-history" class="Historico" aria-labelledby="history-title">
+
+            <!-- Cabeçalho -->
+            <div>
+
+                <div>
+                    Percurso de leitura
+                </div>
+
+                <h1 id="history-title">
+                    Histórico de Acessos
+                </h1>
+
+                <p>
+                    Consulte as posições visitadas nesta sessão.
+                    Datas e horários reais são registrados apenas enquanto
+                    a página estiver aberta.
+                </p>
+
+            </div>
+
+            <!-- Filtro por livro -->
+            <div>
+
+                <div>
+
+                    <label for="history-filter">
+                        Filtrar por livro
+                    </label>
+
+                    <select id="history-filter">
+
+                        <option value="">Todos os livros</option>
+                        <option value="Gênesis">Gênesis</option>
+                        <option value="Êxodo">Êxodo</option>
+                        <option value="Levítico">Levítico</option>
+                        <option value="Números">Números</option>
+                        <option value="Deuteronômio">Deuteronômio</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <!-- Lista do histórico -->
+            <div id="history-list" aria-live="polite"></div>
+
+        </section>
+
     </main>
 
 </body>
+
+</html>

@@ -1,0 +1,925 @@
+
+/* ========================================
+   1. CONFIGURAÇÕES GERAIS E CORES
+======================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap');
+
+:root {
+    --page: #F7F2E8;
+    --side: #E9DFC9;
+    --card: #FFFCF6;
+    --ink: #493729;
+    --gold: #B49A67;
+    --muted: #806F5C;
+    --border: #E3D7C1;
+}
+
+/* Remove margens e ajusta o dimensionamento */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Configuração geral da página */
+
+body {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    grid-template-rows: 70px 1fr;
+
+    background-color: var(--page);
+    color: var(--ink);
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* Títulos utilizam a fonte Fraunces */
+
+h1,
+h2,
+h3 {
+    font-family: 'Fraunces', serif;
+    color: var(--ink);
+}
+
+h1 {
+    font-size: clamp(1.85rem, 3vw, 2.85rem);
+    line-height: 1.2;
+    font-weight: 600;
+}
+
+h2 {
+    font-size: 1.55rem;
+    font-weight: 600;
+}
+
+h3 {
+    font-size: 1.2rem;
+    font-weight: 500;
+}
+
+p {
+    color: var(--ink);
+}
+
+
+/* ========================================
+   2. CABEÇALHO
+======================================== */
+
+header {
+    grid-column: 1 / -1;
+    grid-row: 1;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 12px 30px;
+
+    background-color: var(--card);
+    border-bottom: 1px solid var(--border);
+}
+
+.cabecalho {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.cabecalho span {
+    display: flex;
+    align-items: center;
+    font-weight: 600;
+}
+
+.cabecalho span:last-child {
+    font-family: 'Fraunces', serif;
+    font-size: 19px;
+}
+
+.cabecalho button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 8px;
+
+    background: transparent;
+    border: none;
+    color: var(--ink);
+
+    cursor: pointer;
+}
+
+.cabecalho button:hover {
+    color: var(--gold);
+}
+
+header > div:last-child {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+header > div:last-child span {
+    font-size: 13px;
+}
+
+header small {
+    color: var(--gold);
+    font-weight: 700;
+    font-size: 13px;
+}
+
+
+/* ========================================
+   3. MENU LATERAL
+======================================== */
+
+.sidebar {
+    grid-column: 1;
+    grid-row: 2;
+
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    min-height: calc(100vh - 70px);
+    padding: 24px 15px;
+
+    background-color: var(--side);
+}
+
+.sidebar p:first-child {
+    margin-bottom: 12px;
+
+    color: var(--gold);
+    font-weight: 700;
+}
+
+.sidebar button[data-view] {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    width: 100%;
+    padding: 11px 12px;
+
+    background: transparent;
+    border: none;
+    border-radius: 9px;
+
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14px;
+    text-align: left;
+
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.sidebar button[data-view]:hover,
+.sidebar button[data-view]:focus-visible {
+    background-color: var(--card);
+    outline: none;
+}
+
+.sidebar button[aria-current="page"] {
+    background-color: var(--card);
+    font-weight: 700;
+}
+
+.sidebar p:last-child {
+    margin-top: auto;
+    padding-top: 20px;
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+
+/* ========================================
+   4. ÁREA PRINCIPAL
+======================================== */
+
+main {
+    grid-column: 2;
+    grid-row: 2;
+
+    min-width: 0;
+    padding: 35px;
+
+    background-color: var(--page);
+}
+
+main section {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Pequenos textos acima dos títulos */
+
+.SMTexto {
+    margin-bottom: 10px;
+
+    color: var(--gold);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+/* Espaçamento entre títulos e conteúdos */
+
+main section > div:first-child {
+    margin-bottom: 25px;
+}
+
+main section h1 {
+    margin-bottom: 12px;
+}
+
+main section h1 + p {
+    max-width: 750px;
+    color: var(--muted);
+}
+
+
+/* ========================================
+   5. FORMULÁRIOS, CAMPOS E BOTÕES
+======================================== */
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px 14px;
+
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+}
+
+textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+label {
+    display: block;
+    margin-bottom: 7px;
+
+    color: var(--ink);
+    font-weight: 700;
+}
+
+button {
+    font-family: inherit;
+}
+
+form button,
+main section article button {
+    padding: 11px 17px;
+
+    background-color: var(--ink);
+    border: none;
+    border-radius: 9px;
+
+    color: var(--card);
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+form button:hover,
+main section article button:hover {
+    background-color: #66503D;
+}
+
+/* Formulário da página inicial */
+
+#home-search-form {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin: 25px 0 35px;
+    padding: 12px;
+
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+#home-search-form label {
+    display: none;
+}
+
+#home-search-form input {
+    flex: 1;
+    border: none;
+    background: transparent;
+}
+
+#home-search-form input:focus {
+    outline: none;
+}
+
+
+/* ========================================
+   6. TÍTULOS DE SEÇÃO E ETIQUETAS
+======================================== */
+
+.section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+
+    margin: 30px 0 18px;
+}
+
+.section-head h2 {
+    margin: 0;
+}
+
+.pill {
+    display: inline-block;
+    padding: 6px 13px;
+
+    background-color: var(--side);
+    border-radius: 30px;
+
+    color: var(--ink);
+    font-size: 13px;
+}
+
+
+/* ========================================
+   7. LIVROS NA PÁGINA INICIAL
+======================================== */
+
+#home-books {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+#home-books article {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    min-height: 190px;
+    padding: 22px;
+
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+
+    box-shadow: 0 3px 12px rgba(73, 55, 41, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#home-books article:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px rgba(73, 55, 41, 0.09);
+}
+
+#home-books article h3 {
+    margin: 12px 0 7px;
+}
+
+#home-books article p {
+    margin-bottom: 15px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+#home-books article button {
+    margin-top: auto;
+    padding: 7px 0;
+
+    background: transparent;
+    color: var(--ink);
+    font-weight: 700;
+}
+
+#home-books article button:hover {
+    background: transparent;
+    color: var(--gold);
+}
+
+#home-no-results {
+    margin-top: 15px;
+    color: var(--muted);
+}
+
+
+/* ========================================
+   8. ACESSO RÁPIDO E ÁREA INFERIOR
+======================================== */
+
+/* Organiza as duas áreas inferiores da página inicial */
+
+.Inicio > div:last-child {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 25px;
+
+    margin-top: 35px;
+}
+
+.Inicio > div:last-child > div {
+    min-width: 0;
+}
+
+.Inicio > div:last-child h2 {
+    margin-bottom: 15px;
+}
+
+.Inicio > div:last-child > div > div {
+    margin-bottom: 18px;
+}
+
+.Inicio > div:last-child button {
+    margin: 4px;
+}
+
+/* Cartões das áreas inferiores */
+
+#continue-content,
+.Inicio > div:last-child > div > div:last-child {
+    padding: 20px;
+
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.Inicio > div:last-child > div:last-child > div:last-child {
+    color: var(--muted);
+}
+
+
+/* ========================================
+   9. LIVROS, CAPÍTULOS E VERSÍCULOS
+======================================== */
+
+.LCV > label {
+    margin-top: 20px;
+}
+
+#book-select {
+    max-width: 400px;
+    margin-bottom: 25px;
+}
+
+#chapters-area,
+#verses-area {
+    margin-top: 30px;
+}
+
+#chapter-grid,
+#verse-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+
+    margin-top: 15px;
+}
+
+#chapter-grid button,
+#verse-grid button {
+    padding: 14px;
+
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    color: var(--ink);
+    cursor: pointer;
+}
+
+#chapter-grid button:hover,
+#verse-grid button:hover {
+    border-color: var(--gold);
+    background-color: var(--side);
+}
+
+#chapter-grid button.selected,
+#verse-grid button.selected {
+    background-color: var(--ink);
+    color: var(--card);
+}
+
+#chapters-area > p {
+    margin-top: 15px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+#verse-detail {
+    margin-top: 20px;
+    padding: 22px;
+
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+#verse-detail h3 {
+    margin-bottom: 10px;
+}
+
+#books-empty {
+    margin-top: 25px;
+    padding: 20px;
+
+    background-color: var(--card);
+    border: 1px dashed var(--gold);
+    border-radius: 10px;
+
+    color: var(--muted);
+}
+
+
+/* ========================================
+   10. PESQUISA POR VERSÍCULOS
+======================================== */
+
+#search-form {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr auto;
+    align-items: end;
+    gap: 15px;
+
+    margin: 25px 0;
+    padding: 20px;
+
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+#search-form > div {
+    min-width: 0;
+}
+
+#search-summary {
+    margin: 18px 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+#search-results {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+
+/* ========================================
+   11. TEMAS E PERSONAGENS BÍBLICOS
+======================================== */
+
+.TB > div:last-child,
+.PB > div:last-child {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.TB article,
+.PB article {
+    min-width: 0;
+    padding: 22px;
+
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    box-shadow: 0 3px 12px rgba(73, 55, 41, 0.04);
+    transition: transform 0.2s ease;
+}
+
+.TB article:hover,
+.PB article:hover {
+    transform: translateY(-3px);
+}
+
+.TB article h3,
+.PB article h3 {
+    margin-bottom: 10px;
+}
+
+.TB article p,
+.PB article p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+
+/* ========================================
+   12. FAVORITOS, ANOTAÇÕES E HISTÓRICO
+======================================== */
+
+#favorite-list,
+#notes-list,
+#history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    margin-top: 25px;
+}
+
+/* Formulário de anotações */
+
+#note-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    margin-top: 25px;
+    padding: 25px;
+
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+#note-form > div:first-child {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+#note-form > div:nth-child(2) {
+    display: flex;
+    flex-direction: column;
+}
+
+#note-form > div:nth-child(3) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+#note-cancel {
+    background-color: var(--side);
+    color: var(--ink);
+}
+
+#note-cancel:hover {
+    background-color: var(--border);
+}
+
+#note-status {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* Filtro do histórico */
+
+#history-filter {
+    max-width: 400px;
+    margin-top: 8px;
+}
+
+
+/* ========================================
+   13. CARTÕES CRIADOS PELO JAVASCRIPT
+======================================== */
+
+.card,
+#favorite-list article,
+#notes-list article,
+#history-list article,
+#search-results article {
+    padding: 22px;
+
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.card h3,
+#favorite-list article h3,
+#notes-list article h3,
+#history-list article h3,
+#search-results article h3 {
+    margin-bottom: 8px;
+}
+
+.muted,
+#favorite-list article p,
+#notes-list article p,
+#history-list article p,
+#search-results article p {
+    color: var(--muted);
+}
+
+.empty {
+    padding: 22px;
+
+    background-color: var(--card);
+    border: 1px dashed var(--gold);
+    border-radius: 10px;
+
+    color: var(--muted);
+    text-align: center;
+}
+
+/* Botões de ações criados pelo JavaScript */
+
+.result-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    margin-top: 15px;
+}
+
+.result-actions button {
+    padding: 8px 12px;
+
+    background-color: var(--side);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.result-actions button:hover {
+    background-color: var(--border);
+}
+
+.result-actions button.is-saved {
+    background-color: var(--ink);
+    color: var(--card);
+}
+
+.icon-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+
+/* ========================================
+   14. CLASSES DE CONTROLE
+======================================== */
+
+/* O JavaScript utiliza esta classe para esconder elementos */
+
+.hidden {
+    display: none !important;
+}
+
+
+/* ========================================
+   15. RESPONSIVIDADE
+======================================== */
+
+@media (max-width: 1000px) {
+
+    #home-books {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .TB > div:last-child,
+    .PB > div:last-child {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #search-form {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    #search-form button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 700px) {
+
+    body {
+        grid-template-columns: 1fr;
+        grid-template-rows: 70px 1fr;
+    }
+
+    header {
+        grid-column: 1;
+        padding: 10px 15px;
+    }
+
+    header > div:last-child span {
+        display: none;
+    }
+
+    .sidebar {
+        display: none;
+
+        position: absolute;
+        z-index: 10;
+        top: 70px;
+        left: 0;
+
+        width: min(315px, 90%);
+        min-height: auto;
+        max-height: calc(100vh - 70px);
+        overflow-y: auto;
+
+        box-shadow: 8px 14px 22px rgba(73, 55, 41, 0.15);
+    }
+
+    .sidebar.open {
+        display: flex;
+    }
+
+    main {
+        grid-column: 1;
+        grid-row: 2;
+        padding: 25px 18px;
+    }
+
+    #home-books,
+    .TB > div:last-child,
+    .PB > div:last-child {
+        grid-template-columns: 1fr;
+    }
+
+    .Inicio > div:last-child {
+        grid-template-columns: 1fr;
+    }
+
+    #search-form {
+        grid-template-columns: 1fr;
+    }
+
+    #note-form > div:first-child {
+        grid-template-columns: 1fr;
+    }
+
+    #chapter-grid,
+    #verse-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+}
+
+@media (max-width: 400px) {
+
+    .cabecalho span:last-child {
+        font-size: 16px;
+    }
+
+    #chapter-grid,
+    #verse-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    main {
+        padding: 20px 13px;
+    }
+}
+
+/* Respeita usuários que preferem menos animações */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
