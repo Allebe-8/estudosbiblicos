@@ -1,3 +1,4 @@
+from datetime import datetime
 from Livro import Livro
 from Tema import Tema
 from Capitulo import Capitulo
@@ -5,6 +6,8 @@ from Versiculo import Versiculo
 from Favoritos import Favoritos
 from Anotacoes import Anotacoes
 from Usuario import Usuario
+from PersonagemBiblico import PersonagemBiblico
+from HistoricoAcesso import HistoricoAcesso
 from database import Database
 
 def main():
@@ -27,6 +30,21 @@ def main():
     )
 
     print(genesis_1_1)
+
+    personagens = [
+        PersonagemBiblico(1, "Abraão", "Pai da fé; chamado por Deus em Gênesis 12."),
+        PersonagemBiblico(2, "Isaque", "Filho de Abraão e Sara; pai de Jacó e Esaú."),
+        PersonagemBiblico(3, "Jacó", "Pai das doze tribos; teve o nome mudado para Israel."),
+        PersonagemBiblico(4, "José", "Vendido pelos irmãos; tornou-se governador do Egito."),
+        PersonagemBiblico(5, "Moisés", "Libertador do povo de Israel no Êxodo."),
+    ]
+
+    for personagem in personagens:
+        print(personagem)
+
+    usuario1 = Usuario(1, "João", "hash_teste_123", [], [])
+    acesso1 = HistoricoAcesso(1, datetime.now(), usuario1, genesis_1_1)
+    print(acesso1)
 
     db = Database()
     try:

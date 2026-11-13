@@ -39,35 +39,35 @@
 
         <p>Biblioteca digital</p>
 
-        <button type="button" data-view="home">
+        <button onclick="mostrarConteudo('view-home')" data-view="home">
             Início
         </button>
 
-        <button type="button" data-view="books">
+        <button onclick="mostrarConteudo('view-books')" data-view="books">
             Livros, Capítulos e Versículos
         </button>
 
-        <button type="button" data-view="search">
+        <button onclick="mostrarConteudo('view-search')" data-view="search">
             Pesquisa por Versículos
         </button>
 
-        <button type="button" data-view="themes">
+        <button onclick="mostrarConteudo('view-themes')" data-view="themes">
             Temas Bíblicos
         </button>
 
-        <button type="button" data-view="people">
+        <button onclick="mostrarConteudo('view-people')" data-view="people">
             Personagens Bíblicos
         </button>
 
-        <button type="button" data-view="favorites">
+        <button onclick="mostrarConteudo('view-favorites')" data-view="favorites">
             Favoritos
         </button>
 
-        <button type="button" data-view="notes">
+        <button onclick="mostrarConteudo('view-notes')" data-view="notes">
             Anotações
         </button>
 
-        <button type="button" data-view="history">
+        <button onclick="mostrarConteudo('view-history')" data-view="history">
             Histórico de Acessos
         </button>
 
@@ -78,7 +78,7 @@
 
     </nav>
     <main>
-        <section id="view-home" class="Inicio" aria-labelledby="home-title">
+        <section id="view-home" class="view Inicio active" aria-labelledby="home-title">
             <h1 id="home-title"> Bem-vindo ao seu Espaço de Estudo Bíblico </h1>
             <p>Explore, pesquise e organize seus estudos sobre o Pentateuco.</p>
             <form id="home-search-form" role="search">
@@ -195,14 +195,14 @@
 
                     <div>
 
-                        <span>Espaço reservado</span>
+                        <span>Banco de dados (API)</span>
 
-                        <p>
-                            Insira aqui um versículo de fonte definida.
+                        <p id="featured-verse-text">
+                            Carregando versículo...
                         </p>
 
                         <div>
-                            <span>Referência: adicionar fonte</span>
+                            <span id="featured-verse-ref">Referência: ...</span>
                         </div>
 
                     </div>
@@ -213,7 +213,7 @@
 
         </section>
 
-        <section id="view-books" class="LCV" aria-labelledby="books-title">
+        <section id="view-books" class="view LCV" aria-labelledby="books-title">
 
 
             <!-- Cabeçalho -->
@@ -238,14 +238,7 @@
             </label>
 
             <select id="book-select" aria-label="Livro">
-
-                <option value="">Escolha um livro</option>
-                <option value="Gênesis">Gênesis</option>
-                <option value="Êxodo">Êxodo</option>
-                <option value="Levítico">Levítico</option>
-                <option value="Números">Números</option>
-                <option value="Deuteronômio">Deuteronômio</option>
-
+                <option value="">Carregando livros...</option>
             </select>
 
             <!-- Área de capítulos -->
@@ -287,7 +280,7 @@
         </section>
 
 
-        <section id="view-search" class="PV" aria-labelledby="search-title">
+        <section id="view-search" class="view PV" aria-labelledby="search-title">
 
             <!-- Cabeçalho -->
             <div>
@@ -380,7 +373,7 @@
 
 
         <!-- Página de Temas Bíblicos -->
-        <section id="view-themes" class="TB" aria-labelledby="themes-title">
+        <section id="view-themes" class="view TB" aria-labelledby="themes-title">
 
             <!-- Cabeçalho -->
             <div>
@@ -399,49 +392,17 @@
 
             </div>
 
-            <!-- Lista de temas -->
-            <div>
+            <p id="themes-status" role="status">Carregando temas do banco...</p>
 
-                <article>
-                    <h3>Fé</h3>
-                    <p>Referências: aguardando fonte definida.</p>
-                </article>
+            <!-- Lista de temas (preenchida pela API) -->
+            <div id="themes-list"></div>
 
-                <article>
-                    <h3>Amor</h3>
-                    <p>Referências: aguardando fonte definida.</p>
-                </article>
-
-                <article>
-                    <h3>Gratidão</h3>
-                    <p>Referências: aguardando fonte definida.</p>
-                </article>
-
-                <article>
-                    <h3>Esperança</h3>
-                    <p>Referências: aguardando fonte definida.</p>
-                </article>
-
-                <article>
-                    <h3>Perdão</h3>
-                    <p>Referências: aguardando fonte definida.</p>
-                </article>
-
-                <article>
-                    <h3>Obediência</h3>
-                    <p>Referências: aguardando fonte definida.</p>
-                </article>
-
-                <article>
-                    <h3>Superação</h3>
-                    <p>Referências: aguardando fonte definida.</p>
-                </article>
-
-            </div>
+            <!-- Versículos do tema selecionado -->
+            <div id="theme-verses" aria-live="polite"></div>
 
         </section>
 
-        <section id="view-people" class="PB" aria-labelledby="people-title">
+        <section id="view-people" class="view PB" aria-labelledby="people-title">
 
             <!-- Cabeçalho -->
             <div>
@@ -460,40 +421,18 @@
 
             </div>
 
-            <!-- Lista de personagens -->
-            <div>
+            <p id="people-status" role="status">Carregando personagens do banco...</p>
 
-                <article>
-                    <h3>Abraão</h3>
-                    <p>Descrição e referências: adicionar fonte.</p>
-                </article>
+            <!-- Lista de personagens (preenchida pela API) -->
+            <div id="people-list"></div>
 
-                <article>
-                    <h3>Isaac</h3>
-                    <p>Descrição e referências: adicionar fonte.</p>
-                </article>
-
-                <article>
-                    <h3>Jacó</h3>
-                    <p>Descrição e referências: adicionar fonte.</p>
-                </article>
-
-                <article>
-                    <h3>José</h3>
-                    <p>Descrição e referências: adicionar fonte.</p>
-                </article>
-
-                <article>
-                    <h3>Moisés</h3>
-                    <p>Descrição e referências: adicionar fonte.</p>
-                </article>
-
-            </div>
+            <!-- Detalhe do personagem selecionado -->
+            <div id="person-detail" aria-live="polite"></div>
 
         </section>
 
         <!-- Página de Favoritos -->
-        <section id="view-favorites" class="Favoritos" aria-labelledby="favorites-title">
+        <section id="view-favorites" class="view Favoritos" aria-labelledby="favorites-title">
 
             <!-- Cabeçalho -->
             <div>
@@ -507,9 +446,11 @@
                 </h1>
 
                 <p>
-                    Marque posições de versículos para encontrá-las novamente
-                    enquanto esta página estiver aberta.
+                    Sua coleção salva no banco de dados (usuário 1).
                 </p>
+
+                <button id="favorites-reload" type="button">Atualizar favoritos</button>
+                <p id="favorites-status" role="status"></p>
 
             </div>
 
@@ -520,7 +461,7 @@
 
 
         <!-- Página de Anotações -->
-        <section id="view-notes" class="Anotacoes" aria-labelledby="notes-title">
+        <section id="view-notes" class="view Anotacoes" aria-labelledby="notes-title">
 
 
             <!-- Cabeçalho -->
@@ -535,8 +476,8 @@
                 </h1>
 
                 <p>
-                    Crie e edite anotações nesta sessão.
-                    Elas não são guardadas ao fechar ou atualizar a página.
+                    Crie e edite anotações salvas no banco de dados.
+                    Use referência como "Gênesis 1:1".
                 </p>
 
             </div>
@@ -607,7 +548,7 @@
 
 
         <!-- Página de Histórico de Acessos -->
-        <section id="view-history" class="Historico" aria-labelledby="history-title">
+        <section id="view-history" class="view Historico" aria-labelledby="history-title">
 
             <!-- Cabeçalho -->
             <div>
@@ -621,10 +562,12 @@
                 </h1>
 
                 <p>
-                    Consulte as posições visitadas nesta sessão.
-                    Datas e horários reais são registrados apenas enquanto
-                    a página estiver aberta.
+                    Consulte os acessos registrados no banco de dados.
+                    Todo versículo aberto é gravado automaticamente.
                 </p>
+
+                <button id="history-reload" type="button">Atualizar histórico</button>
+                <p id="history-status" role="status"></p>
 
             </div>
 
@@ -658,6 +601,10 @@
         </section>
 
     </main>
+
+    <script src="script.js">
+
+    </script>
 
 </body>
 
