@@ -25,8 +25,8 @@ def main():
         1,
         1,
         "No princípio criou Deus os céus e a terra.",
-        genesis,
-        [tema1]
+        genesis_1,
+        tema1
     )
 
     print(genesis_1_1)
@@ -42,9 +42,21 @@ def main():
     for personagem in personagens:
         print(personagem)
 
-    usuario1 = Usuario(1, "João", "hash_teste_123", [], [])
+    favorito1 = Favoritos(1, datetime.now(), genesis_1_1)
+    anotacao1 = Anotacoes(1, "Leitura inicial de Gênesis 1.", datetime.now(), genesis_1_1)
+    print(favorito1)
+    print(anotacao1)
+    usuario1 = Usuario(1, "João", "hash_teste_123", [favorito1], [anotacao1])
     acesso1 = HistoricoAcesso(1, datetime.now(), usuario1, genesis_1_1)
+    usuario1.registrar_acesso(acesso1)
     print(acesso1)
+    print(usuario1)
+    print(f"Favoritos de {usuario1.nome}: {[str(f) for f in usuario1.listar_favoritos()]}")
+    print(f"Anotações de {usuario1.nome}: {[str(a) for a in usuario1.listar_anotacoes()]}")
+    print(f"Histórico de {usuario1.nome}: {[str(h) for h in usuario1.listar_historico()]}")
+
+    admin = Usuario.criar_admin()
+    print(admin)
 
     db = Database()
     try:
@@ -56,13 +68,20 @@ def main():
         for usuario in usuarios:
             print(usuario)
 
-        db.executar(
-            "INSERT INTO Usuario (Nome, SenhaHash) VALUES (%s, %s)",
-            ("João", "hash_teste_123")
+        admin_db = db.consultar(
+            "SELECT `ID` FROM `usuario` WHERE `Nome` = %s",
+            (Usuario.ADMIN_NOME,),
         )
-        print("Usuário inserido com sucesso.")
+        if not admin_db:
+            db.executar(
+                "INSERT INTO Usuario (Nome, SenhaHash) VALUES (%s, %s)",
+                (Usuario.ADMIN_NOME, Usuario.ADMIN_SENHA),
+            )
+            print("Usuário administrador inserido com sucesso.")
+        else:
+            print("Usuário administrador já cadastrado.")
 
-        print("Usuários após insert:")
+        print("Usuários após verificação:")
         usuarios = db.consultar("SELECT * FROM Usuario")
         for usuario in usuarios:
             print(usuario)
@@ -72,6 +91,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-
-  

@@ -1,6 +1,6 @@
 from datetime import datetime
-import Usuario
-import Versiculo
+from Usuario import Usuario
+from Versiculo import Versiculo
 
 class HistoricoAcesso:
     def __init__(self, id: int, dataAcesso: datetime, usuario: Usuario, versiculo: Versiculo):

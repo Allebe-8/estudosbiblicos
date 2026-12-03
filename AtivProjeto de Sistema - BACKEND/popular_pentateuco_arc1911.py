@@ -45,6 +45,8 @@ FONTE_PADRAO = (
     "https://raw.githubusercontent.com/thiagobodruk/bible/master/json/pt_arc.json"
 )
 TESTAMENTO = "Antigo Testamento"
+ADMIN_NOME = "allebe"
+ADMIN_SENHA = "123456"
 
 # nome normalizado -> (Nome oficial, Ordem)
 PENTATEUCO = {
@@ -135,6 +137,27 @@ def limpar_banco(conn, manter_usuarios: bool) -> None:
             print("Tabela `usuario`: mantida (--manter-usuarios).")
         cur.execute("SET FOREIGN_KEY_CHECKS=1")
         conn.commit()
+    finally:
+        cur.close()
+
+
+def garantir_admin(conn) -> None:
+    """Garante o usuario administrador (mesmo contrato da classe Usuario)."""
+    cur = conn.cursor()
+    try:
+        cur.execute(
+            "SELECT `ID` FROM `usuario` WHERE `Nome` = %s",
+            (ADMIN_NOME,),
+        )
+        if not cur.fetchone():
+            cur.execute(
+                "INSERT INTO `usuario` (`Nome`, `SenhaHash`) VALUES (%s, %s)",
+                (ADMIN_NOME, ADMIN_SENHA),
+            )
+            conn.commit()
+            print(f"Usuario administrador '{ADMIN_NOME}' criado.")
+        else:
+            print(f"Usuario administrador '{ADMIN_NOME}' ja cadastrado.")
     finally:
         cur.close()
 
@@ -312,6 +335,7 @@ def main() -> None:
     conn = conectar(args)
     try:
         limpar_banco(conn, args.manter_usuarios)
+        garantir_admin(conn)
         dados, origem = baixar_dados(args.url, args.cache, args.offline)
         if dados is None:
             total_caps, total_vers = inserir_amostra(conn)

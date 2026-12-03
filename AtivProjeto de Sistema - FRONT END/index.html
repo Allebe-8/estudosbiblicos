@@ -5,6 +5,9 @@
     <meta charset="UTF-8">
     <meta content="width=device-width, initial-scale=1" name="viewport">
     <link rel="stylesheet" href="styless.css">
+    <link rel="preconnect" href="https://unpkg.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <title>Estudo Bíblico — Pentateuco</title>
 </head>
 
@@ -17,6 +20,7 @@
                 aria-label="Abrir menu">
 
                 <i data-lucide="menu"></i>
+                <span class="menu-fallback" aria-hidden="true">Menu</span>
 
             </button>
 
@@ -24,11 +28,11 @@
                 <i data-lucide="book-open"></i>
             </span>
 
-            <span>Estudo Bíblico</span>
+            <span class="brand-name">Estudo Bíblico</span>
         </div>
 
-        <div>
-            <span>Desenvolvido por: [Nome do Desenvolvedor]</span>
+        <div class="top-meta">
+            <span>Desenvolvido por: Callebe</span>
 
             <small>Pentateuco</small>
         </div>
@@ -37,47 +41,52 @@
 
     <nav id="sidebar" class="sidebar" aria-label="Navegação principal">
 
-        <p>Biblioteca digital</p>
+        <p class="side-caption">Biblioteca digital</p>
 
-        <button onclick="mostrarConteudo('view-home')" data-view="home">
+        <button data-view="home">
             Início
         </button>
 
-        <button onclick="mostrarConteudo('view-books')" data-view="books">
+        <button data-view="books">
             Livros, Capítulos e Versículos
         </button>
 
-        <button onclick="mostrarConteudo('view-search')" data-view="search">
+        <button data-view="search">
             Pesquisa por Versículos
         </button>
 
-        <button onclick="mostrarConteudo('view-themes')" data-view="themes">
+        <button data-view="themes">
             Temas Bíblicos
         </button>
 
-        <button onclick="mostrarConteudo('view-people')" data-view="people">
+        <button data-view="people">
             Personagens Bíblicos
         </button>
 
-        <button onclick="mostrarConteudo('view-favorites')" data-view="favorites">
+        <button data-view="favorites">
             Favoritos
         </button>
 
-        <button onclick="mostrarConteudo('view-notes')" data-view="notes">
+        <button data-view="notes">
             Anotações
         </button>
 
-        <button onclick="mostrarConteudo('view-history')" data-view="history">
+        <button data-view="history">
             Histórico de Acessos
         </button>
 
-        <p>
+        <button data-view="access">
+            Acesso
+        </button>
+
+        <p class="side-note">
             Interface acadêmica demonstrativa.
             Textos bíblicos aguardam uma fonte definida.
         </p>
 
     </nav>
     <main>
+        <p id="api-status" role="alert" hidden></p>
         <section id="view-home" class="view Inicio active" aria-labelledby="home-title">
             <h1 id="home-title"> Bem-vindo ao seu Espaço de Estudo Bíblico </h1>
             <p>Explore, pesquise e organize seus estudos sobre o Pentateuco.</p>
@@ -92,8 +101,8 @@
 
             </form>
             <div class="section-head">
-                <h2 class="canva-text" data-template-id="explore-heading">Explore o Pentateuco</h2>
-                <span class="canva-tag pill" data-template-id="book-count">05 livros </span>
+                <h2>Explore o Pentateuco</h2>
+                <span class="pill">05 livros </span>
             </div>
 
             <div id="home-books">
@@ -140,13 +149,13 @@
 
             </div>
             <!-- Mensagem de pesquisa sem resultados -->
-            <p id="home-no-results" role="status">
+            <p id="home-no-results" role="status" hidden>
                 Nenhum livro corresponde à busca.
                 Pesquise referências na página de pesquisa.
             </p>
 
             <!-- Área inferior da página -->
-            <div>
+            <div class="bottom-grid">
 
                 <!-- Coluna de acesso rápido e estudos -->
                 <div>
@@ -155,7 +164,7 @@
                         <h2>Acesso rápido</h2>
                     </div>
 
-                    <div>
+                    <div class="quick-grid">
 
                         <button data-view="search" type="button">
                             Pesquisa Bíblica
@@ -193,7 +202,7 @@
                         <h2>Versículo em destaque</h2>
                     </div>
 
-                    <div>
+                    <div class="verse-feature">
 
                         <span>Banco de dados (API)</span>
 
@@ -217,19 +226,10 @@
 
 
             <!-- Cabeçalho -->
-            <div>
-
-                <div>
-                    Biblioteca / Navegação
-                </div>
-
-                <h1 id="books-title"> Livros, Capítulos e Versículos </h1>
-
-                <p>
-                    Selecione um livro e um capítulo para visualizar a estrutura.
-                    Os textos dependem de uma fonte definida.
-                </p>
-
+            <div class="view-heading">
+                <div class="eyebrow">Biblioteca / Navegação</div>
+                <h1 id="books-title">Livros, Capítulos e Versículos</h1>
+                <p class="lede">Selecione um livro e um capítulo para visualizar a estrutura. Os textos dependem de uma fonte definida.</p>
             </div>
 
             <!-- Seleção do livro -->
@@ -281,177 +281,96 @@
 
 
         <section id="view-search" class="view PV" aria-labelledby="search-title">
-
             <!-- Cabeçalho -->
-            <div>
-
-                <div>
-                    Encontre uma referência
-                </div>
-
-                <h1 id="search-title">
-                    Pesquisa por Versículos
-                </h1>
-
-                <p>
-                    Explore posições demonstrativas.
-                    Não há textos bíblicos disponíveis nesta etapa.
-                </p>
-
+            <div class="view-heading">
+                <div class="eyebrow">Encontre uma referência</div>
+                <h1 id="search-title">Pesquisa por Versículos</h1>
+                <p class="lede">Explore posições demonstrativas. Não há textos bíblicos disponíveis nesta etapa.</p>
             </div>
 
             <!-- Formulário de pesquisa -->
             <form id="search-form" role="search">
-
                 <!-- Pesquisa por palavra ou referência -->
                 <div>
-
-                    <label for="search-query">
-                        Palavra ou referência
-                    </label>
-
+                    <label for="search-query">Palavra ou referência</label>
                     <input id="search-query" type="search" placeholder="Ex.: Gênesis 1">
-
                 </div>
-
                 <!-- Filtro por livro -->
                 <div>
-
-                    <label for="filter-book">
-                        Livro
-                    </label>
-
+                    <label for="filter-book">Livro</label>
                     <select id="filter-book">
-
                         <option value="">Todos os livros</option>
                         <option value="Gênesis">Gênesis</option>
                         <option value="Êxodo">Êxodo</option>
                         <option value="Levítico">Levítico</option>
                         <option value="Números">Números</option>
                         <option value="Deuteronômio">Deuteronômio</option>
-
                     </select>
-
                 </div>
-
                 <!-- Filtro por capítulo -->
                 <div>
-
-                    <label for="filter-chapter">
-                        Capítulo
-                    </label>
-
+                    <label for="filter-chapter">Capítulo</label>
                     <select id="filter-chapter">
-
                         <option value="">Todos</option>
                         <option value="1">1</option>
                         <option value="2">2</option>
                         <option value="3">3</option>
                         <option value="4">4</option>
                         <option value="5">5</option>
-
                     </select>
-
                 </div>
-
-                <button type="submit">
-                    Pesquisar
-                </button>
-
+                <button type="submit">Pesquisar</button>
             </form>
 
             <!-- Resumo da pesquisa -->
-            <p id="search-summary" role="status">
-                Resultados estruturais ilustrativos.
-                Nenhum texto bíblico foi carregado.
-            </p>
-
+            <p id="search-summary" role="status">Resultados estruturais ilustrativos. Nenhum texto bíblico foi carregado.</p>
             <!-- Resultados -->
-            <div id="search-results"></div>
+            <div id="search-results" aria-live="polite"></div>
 
         </section>
 
 
         <!-- Página de Temas Bíblicos -->
         <section id="view-themes" class="view TB" aria-labelledby="themes-title">
-
             <!-- Cabeçalho -->
-            <div>
-
-                <div>
-                    Índice temático
-                </div>
-
-                <h1 id="themes-title">
-                    Temas Bíblicos
-                </h1>
-
-                <p>
-                    Categorias preparadas para receber referências verificadas.
-                </p>
-
+            <div class="view-heading">
+                <div class="eyebrow">Índice temático</div>
+                <h1 id="themes-title">Temas Bíblicos</h1>
+                <p class="lede">Categorias preparadas para receber referências verificadas.</p>
+                <button id="themes-reload" type="button">Atualizar temas</button>
             </div>
-
-            <p id="themes-status" role="status">Carregando temas do banco...</p>
-
+            <p id="themes-status" class="index-status" role="status">Carregando temas do banco...</p>
             <!-- Lista de temas (preenchida pela API) -->
-            <div id="themes-list"></div>
-
+            <div id="themes-list" class="index-grid"></div>
             <!-- Versículos do tema selecionado -->
-            <div id="theme-verses" aria-live="polite"></div>
-
+            <div id="theme-verses" class="index-detail" aria-live="polite"></div>
         </section>
 
         <section id="view-people" class="view PB" aria-labelledby="people-title">
-
             <!-- Cabeçalho -->
-            <div>
-
-                <div>
-                    Índice de personagens
-                </div>
-
-                <h1 id="people-title">
-                    Personagens Bíblicos
-                </h1>
-
-                <p>
-                    Perfis preparados para receber descrições e referências de uma fonte definida.
-                </p>
-
+            <div class="view-heading">
+                <div class="eyebrow">Índice de personagens</div>
+                <h1 id="people-title">Personagens Bíblicos</h1>
+                <p class="lede">Perfis preparados para receber descrições e referências de uma fonte definida.</p>
+                <button id="people-reload" type="button">Atualizar personagens</button>
             </div>
-
-            <p id="people-status" role="status">Carregando personagens do banco...</p>
-
+            <p id="people-status" class="index-status" role="status">Carregando personagens do banco...</p>
             <!-- Lista de personagens (preenchida pela API) -->
-            <div id="people-list"></div>
-
+            <div id="people-list" class="index-grid"></div>
             <!-- Detalhe do personagem selecionado -->
-            <div id="person-detail" aria-live="polite"></div>
-
+            <div id="person-detail" class="index-detail" aria-live="polite"></div>
         </section>
 
         <!-- Página de Favoritos -->
         <section id="view-favorites" class="view Favoritos" aria-labelledby="favorites-title">
 
             <!-- Cabeçalho -->
-            <div>
-
-                <div>
-                    Sua coleção nesta sessão
-                </div>
-
-                <h1 id="favorites-title">
-                    Favoritos
-                </h1>
-
-                <p>
-                    Sua coleção salva no banco de dados (usuário 1).
-                </p>
-
+            <div class="view-heading">
+                <div class="eyebrow">Sua coleção nesta sessão</div>
+                <h1 id="favorites-title">Favoritos</h1>
+                <p class="lede">Sua coleção salva no banco de dados.</p>
                 <button id="favorites-reload" type="button">Atualizar favoritos</button>
                 <p id="favorites-status" role="status"></p>
-
             </div>
 
             <!-- Lista de favoritos -->
@@ -465,27 +384,16 @@
 
 
             <!-- Cabeçalho -->
-            <div>
-
-                <div>
-                    Caderno de estudo
-                </div>
-
-                <h1 id="notes-title">
-                    Anotações
-                </h1>
-
-                <p>
-                    Crie e edite anotações salvas no banco de dados.
-                    Use referência como "Gênesis 1:1".
-                </p>
-
+            <div class="view-heading">
+                <div class="eyebrow">Caderno de estudo</div>
+                <h1 id="notes-title">Anotações</h1>
+                <p class="lede">Crie e edite anotações salvas no banco de dados. Use referência como "Gênesis 1:1".</p>
             </div>
 
             <!-- Formulário de anotações -->
             <form id="note-form">
 
-                <div>
+                <div class="form-grid">
 
                     <div>
                         <label for="note-title">
@@ -506,7 +414,7 @@
 
                 </div>
 
-                <div>
+                <div class="form-stack">
 
                     <label for="note-content">
                         Conteúdo
@@ -517,7 +425,7 @@
 
                 </div>
 
-                <div>
+                <div class="form-actions">
 
                     <button id="note-save" type="submit">
                         Salvar anotação
@@ -551,24 +459,12 @@
         <section id="view-history" class="view Historico" aria-labelledby="history-title">
 
             <!-- Cabeçalho -->
-            <div>
-
-                <div>
-                    Percurso de leitura
-                </div>
-
-                <h1 id="history-title">
-                    Histórico de Acessos
-                </h1>
-
-                <p>
-                    Consulte os acessos registrados no banco de dados.
-                    Todo versículo aberto é gravado automaticamente.
-                </p>
-
+            <div class="view-heading">
+                <div class="eyebrow">Percurso de leitura</div>
+                <h1 id="history-title">Histórico de Acessos</h1>
+                <p class="lede">Consulte os acessos registrados no banco de dados. Todo versículo aberto é gravado automaticamente.</p>
                 <button id="history-reload" type="button">Atualizar histórico</button>
                 <p id="history-status" role="status"></p>
-
             </div>
 
             <!-- Filtro por livro -->
@@ -600,11 +496,38 @@
 
         </section>
 
+        <!-- Página de Acesso -->
+        <section id="view-access" class="view Acesso" aria-labelledby="access-title">
+            <!-- Cabeçalho -->
+            <div class="view-heading">
+                <div class="eyebrow">Sua conta</div>
+                <h1 id="access-title">Acesso</h1>
+                <p class="lede">Entre para separar favoritos, anotações e histórico por usuário.</p>
+            </div>
+            <form id="access-form">
+                <div>
+                    <label for="access-name">Nome</label>
+                    <input id="access-name" type="text" maxlength="100" autocomplete="username"
+                        placeholder="Seu nome">
+                </div>
+                <div>
+                    <label for="access-pass">Senha</label>
+                    <input id="access-pass" type="password" autocomplete="current-password"
+                        placeholder="Sua senha">
+                </div>
+                <div class="form-actions">
+                    <button type="submit">Entrar</button>
+                    <button id="access-logout" type="button" hidden>Sair</button>
+                </div>
+            </form>
+            <p id="access-status" role="status"></p>
+        </section>
+
     </main>
 
-    <script src="script.js">
-
-    </script>
+    <div id="toast" role="status" hidden></div>
+    <script defer src="https://unpkg.com/lucide@latest"></script>
+    <script defer src="script.js"></script>
 
 </body>
 

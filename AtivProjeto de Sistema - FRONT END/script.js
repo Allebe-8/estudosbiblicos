@@ -3,18 +3,38 @@
  * API base: http://127.0.0.1:5000  (rode: python api.py na pasta BACKEND)
  */
 
-const API_BASE = "http://127.0.0.1:5000";
-const USUARIO_ID = 1;
+const CONFIG = {
+    apiBase: "http://127.0.0.1:5000",
+    usuarioPadraoId: 1,
+};
+
+// Sessão simples (demo): sem login, usa o usuário padrão. O login
+// opcional (ver tela "Acesso") troca estes valores em runtime.
+let USUARIO_ID = CONFIG.usuarioPadraoId;
+let USUARIO_NOME = null;
 
 let LIVROS_CACHE = [];
-let CAPITULOS_CACHE = [];
+let TEMAS_CACHE = null;
+let PESSOAS_CACHE = null;
+let FILTROS_PREENCHIDOS = false;
 let VERSICULO_ATUAL = null;
 let EDICAO_ANOTACAO_ID = null;
+let TOAST_TIMER = null;
+
+(function restaurarSessao() {
+    try {
+        const salvo = JSON.parse(sessionStorage.getItem("eb_usuario") || "null");
+        if (salvo && salvo.id) {
+            USUARIO_ID = salvo.id;
+            USUARIO_NOME = salvo.nome || null;
+        }
+    } catch (erro) { /* sem sessão salva: mantém o padrão */ }
+})();
 
 /* ---------------- util ---------------- */
 
 async function apiGet(caminho) {
-    const resposta = await fetch(API_BASE + caminho);
+    const resposta = await fetch(CONFIG.apiBase + caminho);
     const dados = await resposta.json().catch(() => ({}));
     if (!resposta.ok) {
         throw new Error(dados.erro || ("Erro HTTP " + resposta.status));
@@ -23,7 +43,7 @@ async function apiGet(caminho) {
 }
 
 async function apiEnviar(caminho, metodo, corpo) {
-    const resposta = await fetch(API_BASE + caminho, {
+    const resposta = await fetch(CONFIG.apiBase + caminho, {
         method: metodo,
         headers: { "Content-Type": "application/json" },
         body: corpo ? JSON.stringify(corpo) : undefined,
@@ -33,6 +53,47 @@ async function apiEnviar(caminho, metodo, corpo) {
         throw new Error(dados.erro || ("Erro HTTP " + resposta.status));
     }
     return dados;
+}
+
+/* Monta um cartão padrão (título + parágrafos + botões de ação).
+ * botoes: [{ rotulo, aoClicar }] — todo texto via textContent (sem HTML). */
+function criarCard(titulo, paragrafos, botoes) {
+    const card = document.createElement("article");
+    const h = document.createElement("h3");
+    h.textContent = titulo;
+    card.appendChild(h);
+    (paragrafos || []).forEach(function (texto) {
+        const p = document.createElement("p");
+        p.textContent = texto;
+        card.appendChild(p);
+    });
+    (botoes || []).forEach(function (cfg) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.textContent = cfg.rotulo;
+        b.addEventListener("click", cfg.aoClicar);
+        card.appendChild(b);
+    });
+    return card;
+}
+
+/* Mensagem de erro dentro de um contêiner (textContent, sem innerHTML). */
+function mostrarErroEm(elemento, mensagem) {
+    if (!elemento) return;
+    elemento.innerHTML = "";
+    const p = document.createElement("p");
+    p.textContent = mensagem;
+    elemento.appendChild(p);
+}
+
+/* Aviso transitório não bloqueante (substitui alert()). */
+function mostrarToast(mensagem) {
+    const toast = document.getElementById("toast");
+    if (!toast) return;
+    toast.textContent = mensagem;
+    toast.hidden = false;
+    if (TOAST_TIMER) clearTimeout(TOAST_TIMER);
+    TOAST_TIMER = setTimeout(function () { toast.hidden = true; }, 3500);
 }
 
 function mostrarConteudo(id) {
@@ -52,6 +113,7 @@ function mostrarConteudo(id) {
     if (id === "view-notes") carregarAnotacoes();
     if (id === "view-history") carregarHistorico();
     if (id === "view-home") carregarInicio();
+    if (id === "view-access") atualizarAcesso();
 }
 
 /* ---------------- INICIO ---------------- */
@@ -85,6 +147,8 @@ async function carregarContinueEstudos() {
             return;
         }
         el.innerHTML = "";
+        const acoes = document.createElement("div");
+        acoes.className = "result-actions";
         itens.forEach(function (h) {
             const b = document.createElement("button");
             b.type = "button";
@@ -92,8 +156,9 @@ async function carregarContinueEstudos() {
             b.addEventListener("click", function () {
                 abrirVersiculo(h.versiculo.versiculo_id);
             });
-            el.appendChild(b);
+            acoes.appendChild(b);
         });
+        el.appendChild(acoes);
     } catch (erro) {
         el.textContent = "Histórico indisponível (API offline?).";
     }
@@ -101,29 +166,109 @@ async function carregarContinueEstudos() {
 
 /* ---------------- LIVROS / CAPITULOS / VERSICULOS ---------------- */
 
-async function carregarLivros() {
+function renderizarLivros(livros) {
+    const selectLivros = document.getElementById("book-select");
+    if (!selectLivros) return;
+    LIVROS_CACHE = livros;
+    selectLivros.innerHTML = "";
+    const opcaoInicial = document.createElement("option");
+    opcaoInicial.value = "";
+    opcaoInicial.textContent = "Escolha um livro";
+    selectLivros.appendChild(opcaoInicial);
+    livros.forEach(function (livro) {
+        const opcao = document.createElement("option");
+        opcao.value = livro.id;
+        opcao.textContent = livro.nome;
+        selectLivros.appendChild(opcao);
+    });
+}
+
+/* Limpa capítulos/versículos para não exibir dados de outro livro. */
+function limparGradesLivros() {
+    const grade = document.getElementById("chapter-grid");
+    const versos = document.getElementById("verse-grid");
+    const detalhe = document.getElementById("verse-detail");
+    if (grade) grade.innerHTML = "";
+    if (versos) versos.innerHTML = "";
+    if (detalhe) detalhe.innerHTML = "";
+    const vazio = document.getElementById("books-empty");
+    if (vazio) {
+        vazio.style.display = "";
+        vazio.textContent = "Escolha um livro para começar. Dados vindos do banco.";
+    }
+}
+
+async function carregarLivros(forcar) {
     const selectLivros = document.getElementById("book-select");
     if (!selectLivros) return;
     try {
-        const livros = await apiGet("/livros");
-        LIVROS_CACHE = livros;
-        selectLivros.innerHTML = "";
-        const opcaoInicial = document.createElement("option");
-        opcaoInicial.value = "";
-        opcaoInicial.textContent = "Escolha um livro";
-        selectLivros.appendChild(opcaoInicial);
-        livros.forEach(function (livro) {
-            const opcao = document.createElement("option");
-            opcao.value = livro.id;
-            opcao.textContent = livro.nome;
-            selectLivros.appendChild(opcao);
-        });
-        const vazio = document.getElementById("books-empty");
-        if (vazio) vazio.textContent = "Escolha um livro para começar. Dados vindos do banco.";
+        if (!forcar && LIVROS_CACHE.length) {
+            renderizarLivros(LIVROS_CACHE);
+        } else {
+            renderizarLivros(await apiGet("/livros"));
+        }
+        if (!FILTROS_PREENCHIDOS || forcar) {
+            preencherFiltroLivros(document.getElementById("filter-book"));
+            preencherFiltroLivros(document.getElementById("history-filter"));
+            FILTROS_PREENCHIDOS = true;
+            atualizarFiltroCapitulos();
+        }
     } catch (erro) {
-        console.error("Erro:", erro);
+        console.warn("API offline:", erro);
         selectLivros.innerHTML = '<option value="">API offline — inicie o backend</option>';
     }
+    limparGradesLivros();
+}
+
+/* Preenche um filtro de livros a partir do cache (mantém "Todos..."). */
+function preencherFiltroLivros(select) {
+    if (!select || !LIVROS_CACHE.length) return;
+    const primeira = (select.options.length && select.options[0].value === "")
+        ? select.options[0].textContent : "Todos os livros";
+    const atual = select.value;
+    select.innerHTML = "";
+    const todos = document.createElement("option");
+    todos.value = "";
+    todos.textContent = primeira;
+    select.appendChild(todos);
+    LIVROS_CACHE.forEach(function (livro) {
+        const opcao = document.createElement("option");
+        opcao.value = livro.nome;
+        opcao.textContent = livro.nome;
+        select.appendChild(opcao);
+    });
+    select.value = atual;
+}
+
+/* Capítulos do livro filtrado (ou 1–50 quando nenhum livro escolhido). */
+async function atualizarFiltroCapitulos() {
+    const filtroLivro = document.getElementById("filter-book");
+    const filtroCap = document.getElementById("filter-chapter");
+    if (!filtroCap) return;
+    const nomeLivro = filtroLivro ? filtroLivro.value : "";
+    let numeros = [];
+    const livro = LIVROS_CACHE.find(function (l) { return l.nome === nomeLivro; });
+    if (livro) {
+        try {
+            const caps = await apiGet("/livros/" + livro.id + "/capitulos");
+            numeros = caps.map(function (c) { return c.numero; });
+        } catch (erro) { numeros = []; }
+    } else {
+        for (let n = 1; n <= 50; n++) numeros.push(n);
+    }
+    const atual = filtroCap.value;
+    filtroCap.innerHTML = "";
+    const todos = document.createElement("option");
+    todos.value = "";
+    todos.textContent = "Todos";
+    filtroCap.appendChild(todos);
+    numeros.forEach(function (n) {
+        const opcao = document.createElement("option");
+        opcao.value = String(n);
+        opcao.textContent = String(n);
+        filtroCap.appendChild(opcao);
+    });
+    filtroCap.value = atual;
 }
 
 async function carregarCapitulos(livroId) {
@@ -140,14 +285,17 @@ async function carregarCapitulos(livroId) {
     grade.innerHTML = "<p>Carregando capítulos...</p>";
     try {
         const capitulos = await apiGet("/livros/" + livroId + "/capitulos");
-        CAPITULOS_CACHE = capitulos;
         grade.innerHTML = "";
         capitulos.forEach(function (cap) {
             const b = document.createElement("button");
             b.type = "button";
             b.textContent = cap.numero;
             b.setAttribute("aria-label", "Capítulo " + cap.numero);
-            b.addEventListener("click", function () {
+            b.addEventListener("click", function (e) {
+                grade.querySelectorAll("button").forEach(function (x) {
+                    x.classList.remove("selected");
+                });
+                e.currentTarget.classList.add("selected");
                 carregarVersiculos(cap.id, cap.numero);
             });
             grade.appendChild(b);
@@ -155,7 +303,7 @@ async function carregarCapitulos(livroId) {
         const vazio = document.getElementById("books-empty");
         if (vazio) vazio.style.display = "none";
     } catch (erro) {
-        grade.innerHTML = "<p>Não foi possível carregar os capítulos (" + erro.message + ").</p>";
+        mostrarErroEm(grade, "Não foi possível carregar os capítulos (" + erro.message + ").");
     }
 }
 
@@ -173,13 +321,17 @@ async function carregarVersiculos(capituloId, numeroCapitulo) {
             b.type = "button";
             b.textContent = numeroCapitulo + ":" + v.numero;
             b.title = v.texto.slice(0, 80);
-            b.addEventListener("click", function () {
+            b.addEventListener("click", function (e) {
+                grade.querySelectorAll("button").forEach(function (x) {
+                    x.classList.remove("selected");
+                });
+                e.currentTarget.classList.add("selected");
                 abrirVersiculo(v.id);
             });
             grade.appendChild(b);
         });
     } catch (erro) {
-        grade.innerHTML = "<p>Não foi possível carregar os versículos (" + erro.message + ").</p>";
+        mostrarErroEm(grade, "Não foi possível carregar os versículos (" + erro.message + ").");
     }
 }
 
@@ -195,6 +347,7 @@ async function abrirVersiculo(versiculoId) {
             const txt = document.createElement("p");
             txt.textContent = v.texto;
             const acoes = document.createElement("div");
+            acoes.className = "result-actions";
             const btnFav = document.createElement("button");
             btnFav.type = "button";
             btnFav.textContent = "Favoritar";
@@ -241,40 +394,29 @@ async function pesquisarVersiculos(termo, filtroLivro, filtroCapitulo) {
     }
     lista.innerHTML = "<p>Pesquisando...</p>";
     try {
-        const dados = await apiGet("/pesquisa/versiculos?q=" + encodeURIComponent(termo) + "&limite=50");
-        let resultados = dados.resultados || [];
-        if (filtroLivro) {
-            resultados = resultados.filter(function (r) { return r.livro === filtroLivro; });
-        }
-        if (filtroCapitulo) {
-            resultados = resultados.filter(function (r) { return String(r.capitulo) === String(filtroCapitulo); });
-        }
+        let caminho = "/pesquisa/versiculos?q=" + encodeURIComponent(termo) + "&limite=50";
+        if (filtroLivro) caminho += "&livro=" + encodeURIComponent(filtroLivro);
+        if (filtroCapitulo) caminho += "&capitulo=" + encodeURIComponent(filtroCapitulo);
+        const dados = await apiGet(caminho);
+        const resultados = dados.resultados || [];
         if (resumo) resumo.textContent = resultados.length + " resultado(s) para \"" + termo + "\".";
         lista.innerHTML = "";
         resultados.forEach(function (r) {
-            const card = document.createElement("article");
-            const h = document.createElement("h3");
-            h.textContent = r.referencia;
-            const p = document.createElement("p");
-            p.textContent = r.texto;
-            const bAbrir = document.createElement("button");
-            bAbrir.type = "button";
-            bAbrir.textContent = "Abrir";
-            bAbrir.addEventListener("click", function () {
-                mostrarConteudo("view-books");
-                abrirVersiculo(r.versiculo_id);
-            });
-            const bFav = document.createElement("button");
-            bFav.type = "button";
-            bFav.textContent = "Favoritar";
-            bFav.addEventListener("click", function () {
-                favoritarVersiculo(r.versiculo_id);
-            });
-            card.appendChild(h);
-            card.appendChild(p);
-            card.appendChild(bAbrir);
-            card.appendChild(bFav);
-            lista.appendChild(card);
+            lista.appendChild(criarCard(r.referencia, [r.texto], [
+                {
+                    rotulo: "Abrir",
+                    aoClicar: function () {
+                        mostrarConteudo("view-books");
+                        abrirVersiculo(r.versiculo_id);
+                    },
+                },
+                {
+                    rotulo: "Favoritar",
+                    aoClicar: function () {
+                        favoritarVersiculo(r.versiculo_id);
+                    },
+                },
+            ]));
         });
         if (!resultados.length) lista.innerHTML = "<p>Nenhum resultado.</p>";
     } catch (erro) {
@@ -285,34 +427,41 @@ async function pesquisarVersiculos(termo, filtroLivro, filtroCapitulo) {
 
 /* ---------------- TEMAS ---------------- */
 
-async function carregarTemas() {
+function renderizarTemas(temas) {
     const lista = document.getElementById("themes-list");
     const status = document.getElementById("themes-status");
     if (!lista) return;
+    lista.innerHTML = "";
+    if (status) status.textContent = temas.length + " tema(s) vindos do banco.";
+    if (!temas.length) {
+        lista.innerHTML = "<p>Nenhum tema cadastrado. No backend, rode: "
+            + "python relacionar_temas_versiculos.py</p>";
+        return;
+    }
+    temas.forEach(function (t) {
+        lista.appendChild(criarCard(t.nome, [t.total_versiculos + " versículo(s) vinculado(s)."], [
+            {
+                rotulo: "Ver versículos",
+                aoClicar: function () { carregarVersiculosTema(t.id); },
+            },
+        ]));
+    });
+}
+
+async function carregarTemas(forcar) {
+    const lista = document.getElementById("themes-list");
+    if (!lista) return;
+    if (!forcar && TEMAS_CACHE) {
+        renderizarTemas(TEMAS_CACHE);
+        return;
+    }
     lista.innerHTML = "<p>Carregando temas...</p>";
     try {
-        const temas = await apiGet("/temas");
-        lista.innerHTML = "";
-        if (status) status.textContent = temas.length + " tema(s) vindos do banco.";
-        temas.forEach(function (t) {
-            const card = document.createElement("article");
-            const h = document.createElement("h3");
-            h.textContent = t.nome;
-            const p = document.createElement("p");
-            p.textContent = t.total_versiculos + " versículo(s) vinculado(s).";
-            const b = document.createElement("button");
-            b.type = "button";
-            b.textContent = "Ver versículos";
-            b.addEventListener("click", function () {
-                carregarVersiculosTema(t.id);
-            });
-            card.appendChild(h);
-            card.appendChild(p);
-            card.appendChild(b);
-            lista.appendChild(card);
-        });
+        TEMAS_CACHE = await apiGet("/temas");
+        renderizarTemas(TEMAS_CACHE);
     } catch (erro) {
         lista.innerHTML = "";
+        const status = document.getElementById("themes-status");
         if (status) status.textContent = "Temas indisponíveis (" + erro.message + ").";
     }
 }
@@ -328,52 +477,55 @@ async function carregarVersiculosTema(temaId) {
         h.textContent = dados.nome + " (" + dados.total + ")";
         box.appendChild(h);
         dados.versiculos.forEach(function (v) {
-            const p = document.createElement("p");
-            p.textContent = v.referencia + " — " + v.texto;
-            const bFav = document.createElement("button");
-            bFav.type = "button";
-            bFav.textContent = "Favoritar " + v.referencia;
-            bFav.addEventListener("click", function () {
-                favoritarVersiculo(v.versiculo_id);
-            });
-            box.appendChild(p);
-            box.appendChild(bFav);
+            box.appendChild(criarCard(v.referencia, [v.texto], [
+                {
+                    rotulo: "Favoritar " + v.referencia,
+                    aoClicar: function () { favoritarVersiculo(v.versiculo_id); },
+                },
+            ]));
         });
     } catch (erro) {
-        box.innerHTML = "<p>Não foi possível carregar (" + erro.message + ").</p>";
+        mostrarErroEm(box, "Não foi possível carregar (" + erro.message + ").");
     }
 }
 
 /* ---------------- PERSONAGENS ---------------- */
 
-async function carregarPersonagens() {
+function renderizarPersonagens(pessoas) {
     const lista = document.getElementById("people-list");
     const status = document.getElementById("people-status");
     if (!lista) return;
+    lista.innerHTML = "";
+    if (status) status.textContent = pessoas.length + " personagem(ns) vindos do banco.";
+    if (!pessoas.length) {
+        lista.innerHTML = "<p>Nenhum personagem cadastrado. No backend, rode: "
+            + "python relacionar_personagens_capitulos.py</p>";
+        return;
+    }
+    pessoas.forEach(function (p) {
+        lista.appendChild(criarCard(p.nome, [p.descricao || "Sem descrição."], [
+            {
+                rotulo: "Ver detalhes",
+                aoClicar: function () { carregarPersonagem(p.id); },
+            },
+        ]));
+    });
+}
+
+async function carregarPersonagens(forcar) {
+    const lista = document.getElementById("people-list");
+    if (!lista) return;
+    if (!forcar && PESSOAS_CACHE) {
+        renderizarPersonagens(PESSOAS_CACHE);
+        return;
+    }
     lista.innerHTML = "<p>Carregando personagens...</p>";
     try {
-        const pessoas = await apiGet("/personagens");
-        lista.innerHTML = "";
-        if (status) status.textContent = pessoas.length + " personagem(ns) vindos do banco.";
-        pessoas.forEach(function (p) {
-            const card = document.createElement("article");
-            const h = document.createElement("h3");
-            h.textContent = p.nome;
-            const desc = document.createElement("p");
-            desc.textContent = p.descricao || "Sem descrição.";
-            const b = document.createElement("button");
-            b.type = "button";
-            b.textContent = "Ver detalhes";
-            b.addEventListener("click", function () {
-                carregarPersonagem(p.id);
-            });
-            card.appendChild(h);
-            card.appendChild(desc);
-            card.appendChild(b);
-            lista.appendChild(card);
-        });
+        PESSOAS_CACHE = await apiGet("/personagens");
+        renderizarPersonagens(PESSOAS_CACHE);
     } catch (erro) {
         lista.innerHTML = "";
+        const status = document.getElementById("people-status");
         if (status) status.textContent = "Personagens indisponíveis (" + erro.message + ").";
     }
 }
@@ -397,7 +549,7 @@ async function carregarPersonagem(id) {
             box.appendChild(r);
         }
     } catch (erro) {
-        box.innerHTML = "<p>Não foi possível carregar (" + erro.message + ").</p>";
+        mostrarErroEm(box, "Não foi possível carregar (" + erro.message + ").");
     }
 }
 
@@ -409,10 +561,10 @@ async function favoritarVersiculo(versiculoId) {
             usuario_id: USUARIO_ID,
             versiculo_id: versiculoId,
         });
-        alert("Versículo favoritado!");
+        mostrarToast("Versículo favoritado!");
         carregarFavoritos();
     } catch (erro) {
-        alert("Não foi possível favoritar: " + erro.message);
+        mostrarToast("Não foi possível favoritar: " + erro.message);
     }
 }
 
@@ -430,34 +582,26 @@ async function carregarFavoritos() {
             return;
         }
         itens.forEach(function (f) {
-            const card = document.createElement("article");
-            const h = document.createElement("h3");
-            h.textContent = f.versiculo.referencia;
-            const p = document.createElement("p");
-            p.textContent = f.versiculo.texto;
-            const bAbrir = document.createElement("button");
-            bAbrir.type = "button";
-            bAbrir.textContent = "Abrir";
-            bAbrir.addEventListener("click", function () {
-                mostrarConteudo("view-books");
-                abrirVersiculo(f.versiculo.versiculo_id);
-            });
-            const bDel = document.createElement("button");
-            bDel.type = "button";
-            bDel.textContent = "Remover";
-            bDel.addEventListener("click", async function () {
-                try {
-                    await apiEnviar("/favoritos/" + f.id, "DELETE");
-                    carregarFavoritos();
-                } catch (erro) {
-                    alert("Erro ao remover: " + erro.message);
-                }
-            });
-            card.appendChild(h);
-            card.appendChild(p);
-            card.appendChild(bAbrir);
-            card.appendChild(bDel);
-            lista.appendChild(card);
+            lista.appendChild(criarCard(f.versiculo.referencia, [f.versiculo.texto], [
+                {
+                    rotulo: "Abrir",
+                    aoClicar: function () {
+                        mostrarConteudo("view-books");
+                        abrirVersiculo(f.versiculo.versiculo_id);
+                    },
+                },
+                {
+                    rotulo: "Remover",
+                    aoClicar: async function () {
+                        try {
+                            await apiEnviar("/favoritos/" + f.id, "DELETE");
+                            carregarFavoritos();
+                        } catch (erro) {
+                            mostrarToast("Erro ao remover: " + erro.message);
+                        }
+                    },
+                },
+            ]));
         });
     } catch (erro) {
         lista.innerHTML = "";
@@ -519,9 +663,15 @@ async function salvarAnotacao(e) {
             });
             if (status) status.textContent = "Anotação atualizada!";
         } else {
-            const versiculoId = VERSICULO_ATUAL && !referencia
-                ? VERSICULO_ATUAL.versiculo_id
-                : await resolverVersiculoId(referencia || "Gênesis 1:1");
+            let versiculoId = null;
+            if (referencia) {
+                versiculoId = await resolverVersiculoId(referencia);
+            } else if (VERSICULO_ATUAL) {
+                versiculoId = VERSICULO_ATUAL.versiculo_id;
+            } else {
+                if (status) status.textContent = "Informe a referência (Ex.: Gênesis 1:1) ou abra um versículo.";
+                return;
+            }
             await apiEnviar("/anotacoes", "POST", {
                 usuario_id: USUARIO_ID,
                 versiculo_id: versiculoId,
@@ -549,39 +699,31 @@ async function carregarAnotacoes() {
             return;
         }
         itens.forEach(function (a) {
-            const card = document.createElement("article");
-            const h = document.createElement("h3");
-            h.textContent = a.versiculo.referencia;
-            const p = document.createElement("p");
-            p.textContent = a.texto;
-            const bEdit = document.createElement("button");
-            bEdit.type = "button";
-            bEdit.textContent = "Editar";
-            bEdit.addEventListener("click", function () {
-                EDICAO_ANOTACAO_ID = a.id;
-                document.getElementById("note-reference").value = a.versiculo.referencia;
-                document.getElementById("note-content").value = a.texto;
-                document.getElementById("note-status").textContent = "Editando anotação #" + a.id;
-            });
-            const bDel = document.createElement("button");
-            bDel.type = "button";
-            bDel.textContent = "Excluir";
-            bDel.addEventListener("click", async function () {
-                try {
-                    await apiEnviar("/anotacoes/" + a.id, "DELETE");
-                    carregarAnotacoes();
-                } catch (erro) {
-                    alert("Erro ao excluir: " + erro.message);
-                }
-            });
-            card.appendChild(h);
-            card.appendChild(p);
-            card.appendChild(bEdit);
-            card.appendChild(bDel);
-            lista.appendChild(card);
+            lista.appendChild(criarCard(a.versiculo.referencia, [a.texto], [
+                {
+                    rotulo: "Editar",
+                    aoClicar: function () {
+                        EDICAO_ANOTACAO_ID = a.id;
+                        document.getElementById("note-reference").value = a.versiculo.referencia;
+                        document.getElementById("note-content").value = a.texto;
+                        document.getElementById("note-status").textContent = "Editando anotação #" + a.id;
+                    },
+                },
+                {
+                    rotulo: "Excluir",
+                    aoClicar: async function () {
+                        try {
+                            await apiEnviar("/anotacoes/" + a.id, "DELETE");
+                            carregarAnotacoes();
+                        } catch (erro) {
+                            mostrarToast("Erro ao excluir: " + erro.message);
+                        }
+                    },
+                },
+            ]));
         });
     } catch (erro) {
-        lista.innerHTML = "<p>Anotações indisponíveis (" + erro.message + ").</p>";
+        mostrarErroEm(lista, "Anotações indisponíveis (" + erro.message + ").");
     }
 }
 
@@ -607,29 +749,94 @@ async function carregarHistorico() {
             return;
         }
         filtrados.forEach(function (h) {
-            const card = document.createElement("article");
-            const ref = document.createElement("h3");
-            ref.textContent = h.versiculo.referencia;
-            const txt = document.createElement("p");
-            txt.textContent = h.versiculo.texto;
-            const data = document.createElement("p");
-            data.textContent = h.data_acesso;
-            const bAbrir = document.createElement("button");
-            bAbrir.type = "button";
-            bAbrir.textContent = "Abrir novamente";
-            bAbrir.addEventListener("click", function () {
-                mostrarConteudo("view-books");
-                abrirVersiculo(h.versiculo.versiculo_id);
-            });
-            card.appendChild(ref);
-            card.appendChild(txt);
-            card.appendChild(data);
-            card.appendChild(bAbrir);
-            lista.appendChild(card);
+            lista.appendChild(criarCard(h.versiculo.referencia, [h.versiculo.texto, h.data_acesso], [
+                {
+                    rotulo: "Abrir novamente",
+                    aoClicar: function () {
+                        mostrarConteudo("view-books");
+                        abrirVersiculo(h.versiculo.versiculo_id);
+                    },
+                },
+            ]));
         });
     } catch (erro) {
         lista.innerHTML = "";
         if (status) status.textContent = "Histórico indisponível (" + erro.message + ").";
+    }
+}
+
+/* ---------------- ACESSO ---------------- */
+
+function salvarSessao() {
+    try {
+        if (USUARIO_NOME) {
+            sessionStorage.setItem("eb_usuario", JSON.stringify({ id: USUARIO_ID, nome: USUARIO_NOME }));
+        } else {
+            sessionStorage.removeItem("eb_usuario");
+        }
+    } catch (erro) { /* armazenamento indisponível: segue sem persistir */ }
+}
+
+function atualizarAcesso() {
+    const status = document.getElementById("access-status");
+    const sair = document.getElementById("access-logout");
+    if (sair) sair.hidden = !USUARIO_NOME;
+    if (!status) return;
+    if (USUARIO_NOME) {
+        status.textContent = "Conectado como " + USUARIO_NOME + " (id " + USUARIO_ID + ").";
+    } else {
+        status.textContent = "Usando o usuário padrão (id " + USUARIO_ID + "). Entre para separar seus dados.";
+    }
+}
+
+function recarregarTelaAtual() {
+    const atual = document.querySelector(".view.active");
+    if (atual) mostrarConteudo(atual.id);
+}
+
+async function entrar(e) {
+    if (e) e.preventDefault();
+    const status = document.getElementById("access-status");
+    const nome = (document.getElementById("access-name").value || "").trim();
+    const senha = document.getElementById("access-pass").value || "";
+    if (!nome || !senha) {
+        if (status) status.textContent = "Informe nome e senha.";
+        return;
+    }
+    if (status) status.textContent = "Entrando...";
+    try {
+        const u = await apiEnviar("/login", "POST", { nome: nome, senha: senha });
+        USUARIO_ID = u.id;
+        USUARIO_NOME = u.nome;
+        salvarSessao();
+        document.getElementById("access-form").reset();
+        mostrarToast("Bem-vindo, " + u.nome + "!");
+        recarregarTelaAtual();
+    } catch (erro) {
+        if (status) status.textContent = "Não foi possível entrar: " + erro.message;
+    }
+}
+
+function sair() {
+    USUARIO_ID = CONFIG.usuarioPadraoId;
+    USUARIO_NOME = null;
+    salvarSessao();
+    mostrarToast("Sessão encerrada.");
+    recarregarTelaAtual();
+}
+
+/* ---------------- STATUS DA API ---------------- */
+
+async function verificarApi() {
+    const banner = document.getElementById("api-status");
+    if (!banner) return;
+    try {
+        await apiGet("/");
+        banner.hidden = true;
+    } catch (erro) {
+        banner.hidden = false;
+        banner.textContent = "Backend desligado: na pasta BACKEND, rode python api.py "
+            + "(com o MariaDB ligado) e recarregue a página.";
     }
 }
 
@@ -650,6 +857,8 @@ document.addEventListener("DOMContentLoaded", function () {
     document.querySelectorAll("#sidebar button[data-view]").forEach(function (btn) {
         btn.addEventListener("click", function () {
             mostrarConteudo("view-" + btn.getAttribute("data-view"));
+            if (sidebar) sidebar.classList.remove("open");
+            if (toggle) toggle.setAttribute("aria-expanded", "false");
         });
     });
 
@@ -665,9 +874,11 @@ document.addEventListener("DOMContentLoaded", function () {
                 if (livro) {
                     document.getElementById("book-select").value = livro.id;
                     carregarCapitulos(livro.id);
+                } else {
+                    mostrarToast("Livro não encontrado no banco: " + nome);
                 }
             } catch (erro) {
-                console.error(erro);
+                console.warn("API offline:", erro);
             }
         });
     });
@@ -714,7 +925,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Favoritos: botao atualizar.
     const favReload = document.getElementById("favorites-reload");
-    if (favReload) favReload.addEventListener("click", carregarFavoritos);
+    if (favReload) favReload.addEventListener("click", function () { carregarFavoritos(); });
+
+    // Temas e personagens: botoes atualizar (forçam nova leitura da API).
+    const temasReload = document.getElementById("themes-reload");
+    if (temasReload) temasReload.addEventListener("click", function () { carregarTemas(true); });
+    const pessoasReload = document.getElementById("people-reload");
+    if (pessoasReload) pessoasReload.addEventListener("click", function () { carregarPersonagens(true); });
+
+    // Filtro de livro -> recarrega as opções de capítulo.
+    const filtroLivro = document.getElementById("filter-book");
+    if (filtroLivro) filtroLivro.addEventListener("change", atualizarFiltroCapitulos);
 
     // Anotações: salvar + cancelar.
     const noteForm = document.getElementById("note-form");
@@ -734,7 +955,37 @@ document.addEventListener("DOMContentLoaded", function () {
     const histReload = document.getElementById("history-reload");
     if (histReload) histReload.addEventListener("click", carregarHistorico);
 
+    // Acesso: entrar + sair.
+    const accessForm = document.getElementById("access-form");
+    if (accessForm) accessForm.addEventListener("submit", entrar);
+    const accessLogout = document.getElementById("access-logout");
+    if (accessLogout) accessLogout.addEventListener("click", sair);
+
     // Carga inicial: home + livros (2 integrações imediatas).
+    verificarApi();
     carregarInicio();
     carregarLivros();
+
+    // Ícones Lucide do cabeçalho (só se o CDN carregou).
+    if (window.lucide) {
+        lucide.createIcons();
+        document.body.classList.add("icons-ok");
+    }
+
+    // Filtro ao vivo dos livros na home + mensagem "sem resultados".
+    const homeSearch = document.getElementById("home-search");
+    const homeNoResults = document.getElementById("home-no-results");
+    if (homeSearch && homeNoResults) {
+        homeSearch.addEventListener("input", function () {
+            const termo = homeSearch.value.trim().toLowerCase();
+            let visiveis = 0;
+            document.querySelectorAll("#home-books article").forEach(function (card) {
+                const nome = (card.getAttribute("data-book") || "").toLowerCase();
+                const mostra = !termo || nome.includes(termo);
+                card.style.display = mostra ? "" : "none";
+                if (mostra) visiveis++;
+            });
+            homeNoResults.hidden = visiveis > 0;
+        });
+    }
 });

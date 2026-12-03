@@ -1,4 +1,4 @@
-import Livro
+from Livro import Livro
 
 class Capitulo:
     def __init__(self, id: int, numero: int, livro: Livro):

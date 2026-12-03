@@ -1,5 +1,5 @@
 from datetime import datetime
-import Versiculo
+from Versiculo import Versiculo
 
 class Anotacoes:
     def __init__(self, id: int, texto: str, criadoEm: datetime, versiculo: Versiculo):
@@ -9,6 +9,6 @@ class Anotacoes:
         self.versiculo = versiculo
 
     def __str__(self):
-        return f"{self.Versiculo} - {self.CriadoEm}"
+        return f"{self.versiculo} - {self.criadoEm}"
 
     

@@ -1,5 +1,5 @@
-import Capitulo
-import Tema
+from Capitulo import Capitulo
+from Tema import Tema
 
 class Versiculo:
     def __init__(self, id: int, numero: int, texto: str, capitulo: Capitulo, tema: Tema):

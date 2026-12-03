@@ -108,7 +108,7 @@ header {
     font-weight: 600;
 }
 
-.cabecalho span:last-child {
+.cabecalho .brand-name {
     font-family: 'Fraunces', serif;
     font-size: 19px;
 }
@@ -131,13 +131,28 @@ header {
     color: var(--gold);
 }
 
-header>div:last-child {
+/* Visível só no mobile, onde o menu é retrátil (ver media 700px). */
+#menu-toggle {
+    display: none;
+}
+
+/* Texto alternativo quando os ícones (CDN) não carregam. */
+.menu-fallback {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+body.icons-ok .menu-fallback {
+    display: none;
+}
+
+.top-meta {
     display: flex;
     flex-direction: column;
     align-items: flex-end;
 }
 
-header>div:last-child span {
+.top-meta span {
     font-size: 13px;
 }
 
@@ -166,7 +181,7 @@ header small {
     background-color: var(--side);
 }
 
-.sidebar p:first-child {
+.sidebar .side-caption {
     margin-bottom: 12px;
 
     color: var(--gold);
@@ -205,7 +220,7 @@ header small {
     font-weight: 700;
 }
 
-.sidebar p:last-child {
+.sidebar .side-note {
     margin-top: auto;
     padding-top: 20px;
 
@@ -234,20 +249,9 @@ main section {
     margin: 0 auto;
 }
 
-/* Pequenos textos acima dos títulos */
-
-.SMTexto {
-    margin-bottom: 10px;
-
-    color: var(--gold);
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-}
-
 /* Espaçamento entre títulos e conteúdos */
 
-main section>div:first-child {
+.view-heading {
     margin-bottom: 25px;
 }
 
@@ -305,7 +309,8 @@ button {
 }
 
 form button,
-main section article button {
+main section article button,
+.view-heading button {
     padding: 11px 17px;
 
     background-color: var(--ink);
@@ -321,7 +326,8 @@ main section article button {
 }
 
 form button:hover,
-main section article button:hover {
+main section article button:hover,
+.view-heading button:hover {
     background-color: #66503D;
 }
 
@@ -352,6 +358,11 @@ main section article button:hover {
 
 #home-search-form input:focus {
     outline: none;
+}
+
+#home-search-form:focus-within {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
 }
 
 
@@ -407,7 +418,7 @@ main section article button:hover {
     border-radius: 13px;
 
     box-shadow: 0 3px 12px rgba(73, 55, 41, 0.04);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    
 }
 
 #home-books article:hover {
@@ -451,7 +462,7 @@ main section article button:hover {
 
 /* Organiza as duas áreas inferiores da página inicial */
 
-.Inicio>div:last-child {
+.Inicio .bottom-grid {
     display: grid;
     grid-template-columns: 1.2fr 1fr;
     gap: 25px;
@@ -459,26 +470,26 @@ main section article button:hover {
     margin-top: 35px;
 }
 
-.Inicio>div:last-child>div {
+.Inicio .bottom-grid>div {
     min-width: 0;
 }
 
-.Inicio>div:last-child h2 {
+.Inicio .bottom-grid h2 {
     margin-bottom: 15px;
 }
 
-.Inicio>div:last-child>div>div {
+.Inicio .bottom-grid>div>div {
     margin-bottom: 18px;
 }
 
-.Inicio>div:last-child button {
+.Inicio .quick-grid button {
     margin: 4px;
 }
 
 /* Cartões das áreas inferiores */
 
 #continue-content,
-.Inicio>div:last-child>div>div:last-child {
+.Inicio .verse-feature {
     padding: 20px;
 
     background-color: var(--card);
@@ -486,7 +497,7 @@ main section article button:hover {
     border-radius: 12px;
 }
 
-.Inicio>div:last-child>div:last-child>div:last-child {
+.Inicio .verse-feature {
     color: var(--muted);
 }
 
@@ -612,11 +623,17 @@ main section article button:hover {
    11. TEMAS E PERSONAGENS BÍBLICOS
 ======================================== */
 
-.TB>div:last-child,
-.PB>div:last-child {
+#themes-list,
+#people-list {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 18px;
+    margin-top: 25px;
+}
+
+#theme-verses,
+#person-detail {
+    margin-top: 25px;
 }
 
 .TB article,
@@ -635,6 +652,7 @@ main section article button:hover {
 .TB article:hover,
 .PB article:hover {
     transform: translateY(-3px);
+    border-color: var(--border);
 }
 
 .TB article h3,
@@ -678,18 +696,18 @@ main section article button:hover {
     border-radius: 12px;
 }
 
-#note-form>div:first-child {
+#note-form .form-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 18px;
 }
 
-#note-form>div:nth-child(2) {
+#note-form .form-stack {
     display: flex;
     flex-direction: column;
 }
 
-#note-form>div:nth-child(3) {
+.form-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
@@ -709,6 +727,35 @@ main section article button:hover {
     font-size: 13px;
 }
 
+/* Formulário de acesso (reaproveita .form-actions e botões de form). */
+
+#access-form {
+    display: grid;
+    gap: 15px;
+
+    max-width: 480px;
+    margin: 25px 0;
+    padding: 20px;
+
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+#access-logout {
+    background-color: var(--side);
+    color: var(--ink);
+}
+
+#access-logout:hover {
+    background-color: var(--border);
+}
+
+#access-status {
+    color: var(--muted);
+    font-size: 14px;
+}
+
 /* Filtro do histórico */
 
 #history-filter {
@@ -721,7 +768,6 @@ main section article button:hover {
    13. CARTÕES CRIADOS PELO JAVASCRIPT
 ======================================== */
 
-.card,
 #favorite-list article,
 #notes-list article,
 #history-list article,
@@ -733,7 +779,6 @@ main section article button:hover {
     border-radius: 12px;
 }
 
-.card h3,
 #favorite-list article h3,
 #notes-list article h3,
 #history-list article h3,
@@ -741,23 +786,11 @@ main section article button:hover {
     margin-bottom: 8px;
 }
 
-.muted,
 #favorite-list article p,
 #notes-list article p,
 #history-list article p,
 #search-results article p {
     color: var(--muted);
-}
-
-.empty {
-    padding: 22px;
-
-    background-color: var(--card);
-    border: 1px dashed var(--gold);
-    border-radius: 10px;
-
-    color: var(--muted);
-    text-align: center;
 }
 
 /* Botões de ações criados pelo JavaScript */
@@ -788,26 +821,51 @@ main section article button:hover {
     background-color: var(--border);
 }
 
-.result-actions button.is-saved {
-    background-color: var(--ink);
-    color: var(--card);
-}
 
-.icon-button {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-}
 
 
 /* ========================================
    14. CLASSES DE CONTROLE
 ======================================== */
 
-/* O JavaScript utiliza esta classe para esconder elementos */
+/* Aviso quando o backend (API) está fora do ar */
 
-.hidden {
-    display: none !important;
+#api-status {
+    margin-bottom: 20px;
+    padding: 14px 18px;
+
+    background-color: var(--side);
+    border: 1px dashed var(--gold);
+    border-radius: 10px;
+
+    color: var(--ink);
+    font-weight: 700;
+}
+
+/* Aviso transitório não bloqueante (controlado via hidden pelo JS). */
+
+#toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%);
+    z-index: 50;
+
+    max-width: min(480px, calc(100vw - 32px));
+    padding: 12px 18px;
+
+    background-color: var(--ink);
+    border-radius: 10px;
+
+    color: var(--card);
+    font-size: 14px;
+    font-weight: 600;
+
+    box-shadow: 0 8px 24px rgba(73, 55, 41, 0.25);
+}
+
+#toast[hidden] {
+    display: none;
 }
 
 
@@ -821,8 +879,8 @@ main section article button:hover {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .TB>div:last-child,
-    .PB>div:last-child {
+    #themes-list,
+    #people-list {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
@@ -849,12 +907,12 @@ main section article button:hover {
         padding: 10px 15px;
     }
 
-    header>div:last-child span {
+    .top-meta span {
         display: none;
     }
 
     .sidebar {
-        display: flex;
+        display: none;
         position: relative;
 
         grid-column: 1;
@@ -872,6 +930,14 @@ main section article button:hover {
         box-shadow: 0 4px 10px rgba(73, 55, 41, 0.15);
     }
 
+    .sidebar.open {
+        display: flex;
+    }
+
+    #menu-toggle {
+        display: flex;
+    }
+
     main {
         grid-column: 1;
         grid-row: 3;
@@ -880,12 +946,12 @@ main section article button:hover {
     }
 
     #home-books,
-    .TB>div:last-child,
-    .PB>div:last-child {
+    #themes-list,
+    #people-list {
         grid-template-columns: 1fr;
     }
 
-    .Inicio>div:last-child {
+    .Inicio .bottom-grid {
         grid-template-columns: 1fr;
     }
 
@@ -893,7 +959,7 @@ main section article button:hover {
         grid-template-columns: 1fr;
     }
 
-    #note-form>div:first-child {
+    #note-form .form-grid {
         grid-template-columns: 1fr;
     }
 
@@ -909,7 +975,7 @@ main section article button:hover {
 
 @media (max-width: 400px) {
 
-    .cabecalho span:last-child {
+    .cabecalho .brand-name {
         font-size: 16px;
     }
 

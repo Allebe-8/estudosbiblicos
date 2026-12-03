@@ -1,5 +1,5 @@
 from datetime import datetime
-import Versiculo
+from Versiculo import Versiculo
 
 class Favoritos:
     def __init__(self, id: int, criadoEm: datetime, versiculo: Versiculo):

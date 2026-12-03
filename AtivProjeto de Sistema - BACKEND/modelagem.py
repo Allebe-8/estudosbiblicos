@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from datetime import datetime
 
 class Livro:
@@ -67,12 +69,42 @@ class Anotacoes:
     
 
 class Usuario:
-    def __init__(self, id: int, nome: str, senha: str, Favoritos: list[Favoritos], Anotacoes: list[Anotacoes]):
+    TAMANHO_MAX_NOME = 6
+    ADMIN_NOME = "allebe"
+    ADMIN_SENHA = "123456"
+
+    def __init__(self, id: int, nome: str, senha: str, Favoritos: list[Favoritos] | None = None, Anotacoes: list[Anotacoes] | None = None, Historico: list | None = None):
+        if not isinstance(nome, str) or not nome.strip():
+            raise ValueError("Nome do usuário é obrigatório.")
+        nome = nome.strip()
+        if len(nome) > self.TAMANHO_MAX_NOME:
+            raise ValueError(
+                f"Nome do usuário deve ter até {self.TAMANHO_MAX_NOME} caracteres."
+            )
+        if not isinstance(senha, str) or not senha:
+            raise ValueError("Senha do usuário é obrigatória.")
         self.id = id
         self.nome = nome
         self.senha = senha
-        self.Favoritos = Favoritos
-        self.Anotacoes = Anotacoes
+        self.Favoritos = list(Favoritos) if Favoritos else []
+        self.Anotacoes = list(Anotacoes) if Anotacoes else []
+        self.Historico = list(Historico) if Historico else []
+
+    @property
+    def e_admin(self) -> bool:
+        return self.nome == self.ADMIN_NOME
+
+    @classmethod
+    def criar_admin(cls, id: int = 1):
+        return cls(id, cls.ADMIN_NOME, cls.ADMIN_SENHA)
+
+    def __str__(self):
+        perfil = f"{self.nome} (admin)" if self.e_admin else self.nome
+        return (
+            f"{perfil} - Favoritos: {len(self.Favoritos)}"
+            f" | Anotações: {len(self.Anotacoes)}"
+            f" | Acessos: {len(self.Historico)}"
+        )
     
 
 
